@@ -1,0 +1,123 @@
+{
+ "port-st-lucie": [
+  {
+   "id": "research/dom-bella-plumbing-port-st-lucie",
+   "name": "Dom Bella Plumbing",
+   "gbp": "plumber",
+   "phone": "(772) 202-0944",
+   "website": "https://dombellaplumbing.com",
+   "street": "534 NW Mercantile Pl, Ste 107",
+   "city": "Port St. Lucie",
+   "zip": "34986",
+   "blurb": "Dom Bella Plumbing is a licensed, insured and family-owned plumbing company based in Port St. Lucie, serving the Treasure Coast with more than 30 years of experience.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/life-chiropractic-center-port-st-lucie",
+   "name": "Life Chiropractic Center",
+   "gbp": "chiropractor",
+   "phone": "(772) 398-8888",
+   "website": "https://lifechiropracticpsl.com",
+   "street": "1230 SE Port St Lucie Blvd",
+   "city": "Port St. Lucie",
+   "zip": "34952",
+   "blurb": "Life Chiropractic Center has served Port St. Lucie since 1999 with chiropractic care for adults and children.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/longley-cpa-firm-port-st-lucie",
+   "name": "Longley CPA Firm",
+   "gbp": "certified_public_accountant",
+   "phone": "(772) 979-5488",
+   "website": "https://longleycpa.com",
+   "street": "1860 SW Fountainview Blvd, Suite 25",
+   "city": "Port St. Lucie",
+   "zip": "34986",
+   "blurb": "Longley CPA Firm is a full-service accounting and tax practice serving Port St. Lucie and the Treasure Coast.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ],
+ "miami": [
+  {
+   "id": "research/empowered-living-chiropractic-miami",
+   "name": "Empowered Living Chiropractic",
+   "gbp": "chiropractor",
+   "phone": "(786) 622-2402",
+   "website": "https://elchiropractic.com",
+   "street": "2780 SW 37th Ave, Suite 207",
+   "city": "Miami",
+   "zip": "33133",
+   "blurb": "Empowered Living Chiropractic provides spinal adjustments, corrective exercise and wellness care in Miami.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/hernandez-plumbing-co-miami",
+   "name": "Hernandez Plumbing Co.",
+   "gbp": "plumber",
+   "street": "7790 NW 55th St",
+   "city": "Miami",
+   "zip": "33166",
+   "blurb": "A third-generation, family-owned plumbing company operating in Miami since 1972, Hernandez Plumbing provides plumbing service, installation and repair.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/kubicki-draper-miami",
+   "name": "Kubicki Draper",
+   "gbp": "lawyer",
+   "phone": "(305) 374-1212",
+   "website": "https://www.kubickidraper.com",
+   "street": "9100 S Dadeland Blvd, Suite 1800",
+   "city": "Miami",
+   "zip": "33156",
+   "blurb": "Kubicki Draper is a Florida law firm with offices across the state, including its Dadeland office in Miami.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ],
+ "jacksonville": [
+  {
+   "id": "research/farah-and-farah-jacksonville",
+   "name": "Farah & Farah",
+   "gbp": "lawyer",
+   "phone": "(904) 549-6434",
+   "website": "https://farahandfarah.com",
+   "street": "10 W Adams St",
+   "city": "Jacksonville",
+   "zip": "32202",
+   "blurb": "Farah & Farah is a personal injury firm with its main office in downtown Jacksonville and additional locations across Florida.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/farnham-dentistry-jacksonville",
+   "name": "Farnham Dentistry",
+   "gbp": "dentist",
+   "phone": "(904) 262-2551",
+   "website": "https://farnhamdentistry.com",
+   "street": "11528 San Jose Blvd",
+   "city": "Jacksonville",
+   "zip": "32223",
+   "blurb": "Farnham Dentistry has been part of the Jacksonville community since 1983, caring for kids, teens and adults from its San Jose Boulevard office.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/lickety-split-ac-plumbing-and-electric-jacksonville",
+   "name": "Lickety Split AC, Plumbing & Electric",
+   "gbp": "hvac_contractor",
+   "phone": "(904) 888-8100",
+   "website": "https://licketysplitfl.com",
+   "street": "11750 Phillips Hwy",
+   "city": "Jacksonville",
+   "zip": "32256",
+   "blurb": "Lickety Split is a Jacksonville-based residential home services company providing HVAC, plumbing, electrical and duct cleaning service across Northeast Florida.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

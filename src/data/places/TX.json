@@ -1,0 +1,123 @@
+{
+ "houston": [
+  {
+   "id": "research/abacus-plumbing-air-conditioning-and-electrical-houston",
+   "name": "Abacus Plumbing, Air Conditioning & Electrical",
+   "gbp": "plumber",
+   "phone": "(713) 812-7070",
+   "website": "https://www.abacusplumbing.net",
+   "street": "4001 Kendrick Plaza Dr",
+   "city": "Houston",
+   "zip": "77032",
+   "blurb": "Founded in Houston in 2003, Abacus offers plumbing, air conditioning, heating and electrical service for residential and commercial customers, including drain and sewer work and water treatment.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/abraham-watkins-nichols-agosto-aziz-and-stogner-houston",
+   "name": "Abraham, Watkins, Nichols, Agosto, Aziz & Stogner",
+   "gbp": "lawyer",
+   "phone": "(713) 222-7211",
+   "street": "800 Commerce St",
+   "city": "Houston",
+   "zip": "77002",
+   "blurb": "Founded in 1951, Abraham Watkins is a Houston personal injury law firm and among the longest-standing plaintiffs' trial firms in Texas.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/memorial-family-dental-houston",
+   "name": "Memorial Family Dental",
+   "gbp": "dentist",
+   "phone": "(713) 333-8500",
+   "website": "https://memorialfamilydental.com",
+   "street": "12528 Memorial Dr",
+   "city": "Houston",
+   "zip": "77024",
+   "blurb": "Memorial Family Dental is a full-service family dental practice on Memorial Drive in west Houston.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ],
+ "san-antonio": [
+  {
+   "id": "research/adkf-pc-san-antonio",
+   "name": "ADKF, P.C.",
+   "gbp": "accountant",
+   "phone": "(210) 829-1300",
+   "website": "https://www.adkf.com",
+   "street": "9601 McAllister Fwy, Ste 800",
+   "city": "San Antonio",
+   "zip": "78216",
+   "blurb": "ADKF is a full-service San Antonio accounting firm founded in 1991, offering audit, tax and advisory services.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/beyer-boys-air-conditioning-and-heating-san-antonio",
+   "name": "Beyer Boys Air Conditioning & Heating",
+   "gbp": "hvac_contractor",
+   "phone": "(210) 503-7161",
+   "street": "17153 Beyer John Dr",
+   "city": "Selma",
+   "zip": "78154",
+   "blurb": "Family-run since 1990, Beyer Boys has grown from a two-person shop into one of the larger residential and commercial HVAC and plumbing companies serving San Antonio and surrounding South Texas communities.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/san-antonio-family-chiropractic-san-antonio",
+   "name": "San Antonio Family Chiropractic",
+   "gbp": "chiropractor",
+   "phone": "(210) 699-0158",
+   "website": "https://safamilychiro.com",
+   "street": "9386 Huebner Rd, Ste 100",
+   "city": "San Antonio",
+   "zip": "78240",
+   "blurb": "San Antonio Family Chiropractic provides family chiropractic care, including pediatric adjustments and in-office digital X-rays, on Huebner Road.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ],
+ "dallas": [
+  {
+   "id": "research/baker-brothers-plumbing-air-and-electric-dallas",
+   "name": "Baker Brothers Plumbing, Air & Electric",
+   "gbp": "plumber",
+   "phone": "(214) 892-2225",
+   "website": "https://bakerbrothersplumbing.com",
+   "street": "2615 Big Town Blvd",
+   "city": "Mesquite",
+   "zip": "75150",
+   "blurb": "Serving the Dallas and Fort Worth area since 1945, Baker Brothers handles plumbing, air conditioning, heating and electrical installation and repair for DFW homeowners.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/jay-murray-personal-injury-lawyers-dallas",
+   "name": "Jay Murray Personal Injury Lawyers",
+   "gbp": "lawyer",
+   "phone": "(214) 810-9445",
+   "website": "https://jaymurraylaw.com",
+   "street": "2512 State Street",
+   "city": "Dallas",
+   "zip": "75201",
+   "blurb": "Founded in 1995, Jay Murray Personal Injury Lawyers represents injury victims in Dallas, with a focus on car, truck and motorcycle accidents.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/vanderbrook-family-dentistry-dallas",
+   "name": "Vanderbrook Family Dentistry",
+   "gbp": "dentist",
+   "phone": "(214) 821-5200",
+   "website": "https://vanderbrookdds.com",
+   "street": "6333 E Mockingbird Ln, #255",
+   "city": "Dallas",
+   "zip": "75214",
+   "blurb": "Vanderbrook Family Dentistry has provided dental care in Dallas since 1988 from its office on East Mockingbird Lane.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

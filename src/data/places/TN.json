@@ -1,0 +1,43 @@
+{
+ "nashville": [
+  {
+   "id": "research/hiller-plumbing-heating-cooling-and-electrical-nashville",
+   "name": "Hiller Plumbing, Heating, Cooling & Electrical",
+   "gbp": "plumber",
+   "phone": "(615) 292-6110",
+   "website": "https://happyhiller.com",
+   "street": "915 Murfreesboro Pike",
+   "city": "Nashville",
+   "zip": "37217",
+   "blurb": "Headquartered on Murfreesboro Pike in Nashville, Hiller provides plumbing, heating, cooling and electrical service across Middle Tennessee and neighboring markets.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/sweeney-chiropractic-nashville",
+   "name": "Sweeney Chiropractic",
+   "gbp": "chiropractor",
+   "phone": "(615) 331-7040",
+   "website": "https://sweeneychiropractic.com",
+   "street": "201 Thompson Ln, #103",
+   "city": "Nashville",
+   "zip": "37211",
+   "blurb": "Sweeney Chiropractic is a family-run Nashville clinic focused on chiropractic care, auto injury treatment and spinal decompression.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/tune-entrekin-and-white-pc-nashville",
+   "name": "Tune, Entrekin & White, P.C.",
+   "gbp": "lawyer",
+   "phone": "(615) 244-2770",
+   "website": "https://www.tewlawfirm.com",
+   "street": "315 Deaderick St, Suite 1700",
+   "city": "Nashville",
+   "zip": "37238",
+   "blurb": "Tune, Entrekin & White is a downtown Nashville law firm practicing in state and federal courts.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

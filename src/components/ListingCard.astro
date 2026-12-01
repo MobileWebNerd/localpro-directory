@@ -1,0 +1,27 @@
+---
+import type { Listing } from '../lib/listings';
+import { listingUrl } from '../lib/listings';
+interface Props { listing: Listing }
+const { listing: l } = Astro.props;
+const d = l.data;
+const initials = d.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const blurb = d.tagline ?? (d.description.length > 170 ? d.description.slice(0, 170).replace(/\s+\S*$/, '') + '…' : d.description);
+const tel = d.phone?.replace(/[^\d+]/g, '');
+---
+<article class={`biz ${d.tier}`}>
+  <div class="mono">{d.logo ? <img src={d.logo} alt={`${d.name} logo`} loading="lazy" width="64" height="64" /> : initials}</div>
+  <div>
+    <h3>
+      <a href={listingUrl(l.id)}>{d.name}</a>
+      {d.tier === 'featured' && <span class="badge">Featured</span>}
+      {d.tier === 'exclusive' && <span class="badge exclusive">City Exclusive</span>}
+    </h3>
+    <div class="meta">{l.gbpLabel} · {l.cityObj.name}, {l.cityObj.state.abbr}</div>
+    <p>{blurb}</p>
+    <div class="nap">
+      {d.phone && <a href={`tel:${tel}`}>{d.phone}</a>}
+      {d.website && <a href={d.website} rel="noopener" target="_blank">Website</a>}
+    </div>
+  </div>
+  <div class="cta"><a class="btn btn-sm" href={listingUrl(l.id)}>View Profile</a></div>
+</article>

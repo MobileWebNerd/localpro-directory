@@ -1,0 +1,42 @@
+{
+ "philadelphia": [
+  {
+   "id": "research/advanced-family-smiles-philadelphia",
+   "name": "Advanced Family Smiles",
+   "gbp": "dentist",
+   "phone": "(215) 637-7474",
+   "website": "https://www.afspc.com",
+   "street": "10501 Academy Rd, Suite A",
+   "city": "Philadelphia",
+   "zip": "19114",
+   "blurb": "Established in 1996, Advanced Family Smiles is a multi-dentist practice in Northeast Philadelphia offering family and emergency dental care.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/golomb-legal-philadelphia",
+   "name": "Golomb Legal",
+   "gbp": "lawyer",
+   "phone": "(215) 278-4449",
+   "website": "https://www.golomblegal.com",
+   "street": "One Logan Square, 130 N 18th St, 16th Fl",
+   "city": "Philadelphia",
+   "zip": "19103",
+   "blurb": "Golomb Legal is a Philadelphia litigation firm located at One Logan Square, handling class action matters.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/plumbing-pals-philadelphia",
+   "name": "Plumbing Pals",
+   "gbp": "plumber",
+   "phone": "(267) 736-0230",
+   "street": "2424 E York St",
+   "city": "Philadelphia",
+   "zip": "19125",
+   "blurb": "Plumbing Pals is a family-owned Philadelphia company offering 24-hour plumbing service, including clogged drains, water heater repair and sewer line replacement, along with air conditioner repair.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "charlotte": [
+  {
+   "id": "research/charlotte-dentistry-charlotte",
+   "name": "Charlotte Dentistry",
+   "gbp": "dentist",
+   "phone": "(704) 376-6470",
+   "website": "https://charlottedentistry.com",
+   "street": "201 Providence Rd",
+   "city": "Charlotte",
+   "zip": "28207",
+   "blurb": "A family dental practice near uptown Charlotte since 1977, Charlotte Dentistry offers general, cosmetic and orthodontic care from a team of dentists.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/conrad-trosch-and-kemmy-charlotte",
+   "name": "Conrad Trosch & Kemmy",
+   "gbp": "lawyer",
+   "phone": "(980) 999-4539",
+   "website": "https://www.ctklawyers.com",
+   "street": "301 S McDowell St, Suite 1001",
+   "city": "Charlotte",
+   "zip": "28204",
+   "blurb": "Since 1971, Conrad Trosch & Kemmy has represented Charlotte residents and businesses, including in family law and estate matters.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/morris-jenkins-charlotte",
+   "name": "Morris-Jenkins",
+   "gbp": "hvac_contractor",
+   "phone": "(704) 357-0484",
+   "website": "https://morrisjenkins.com",
+   "street": "13725 S Ridge Dr",
+   "city": "Charlotte",
+   "zip": "28273",
+   "blurb": "Established in Charlotte in 1958, Morris-Jenkins provides air conditioning, heating, plumbing and electrical service to homeowners across the greater Charlotte region.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

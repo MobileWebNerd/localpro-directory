@@ -1,0 +1,46 @@
+{
+  "name": "Sunrise Plumbing Co. (Sample)",
+  "state": "FL",
+  "city": "Port St. Lucie",
+  "serviceAreas": [
+    "Fort Lauderdale"
+  ],
+  "tags": [
+    "Plumbers",
+    "Water Heaters",
+    "Drain Cleaning"
+  ],
+  "tier": "featured",
+  "tagline": "Same-day plumbing repairs across the Treasure Coast.",
+  "description": "SAMPLE LISTING. Replace or delete this file before launch.\n\nSunrise Plumbing Co. is a family-run plumbing company handling leaks, water heaters, repiping and drain cleaning for homes and small businesses. Licensed, insured and available for emergency calls.",
+  "phone": "(555) 555-0123",
+  "email": "hello@example.com",
+  "website": "https://example.com",
+  "address": {
+    "street": "123 Example Blvd",
+    "city": "Port St. Lucie",
+    "state": "FL",
+    "zip": "34952"
+  },
+  "hours": [
+    "Mo-Fr 07:00-18:00",
+    "Sa 08:00-14:00"
+  ],
+  "services": [
+    "Leak Detection",
+    "Water Heater Install",
+    "Drain Cleaning",
+    "Repiping",
+    "Emergency Service",
+    "Fixture Repair"
+  ],
+  "priceRange": "$$",
+  "social": {
+    "facebook": "https://www.facebook.com/example",
+    "instagram": "https://www.instagram.com/example",
+    "gbp": "https://maps.google.com/?cid=0000000000",
+    "youtube": "https://www.youtube.com/@example"
+  },
+  "joined": "2026-11-01",
+  "gbpCategory": "plumber"
+}

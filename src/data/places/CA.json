@@ -1,0 +1,82 @@
+{
+ "san-diego": [
+  {
+   "id": "research/balboa-dental-care-san-diego",
+   "name": "Balboa Dental Care",
+   "gbp": "dentist",
+   "phone": "(858) 244-9383",
+   "website": "https://balboadental.com",
+   "street": "4340 Genesee Ave, Ste 202",
+   "city": "San Diego",
+   "zip": "92117",
+   "blurb": "Led by Dr. Daniel E. Stragier, who has practiced in San Diego since 1985, Balboa Dental Care offers family, implant and cosmetic dentistry.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/bill-howe-plumbing-heating-and-air-san-diego",
+   "name": "Bill Howe Plumbing, Heating & Air",
+   "gbp": "plumber",
+   "phone": "(619) 317-1809",
+   "website": "https://www.billhowe.com",
+   "street": "9210 Sky Park Ct",
+   "city": "San Diego",
+   "zip": "92123",
+   "blurb": "A family-owned San Diego company serving the region since 1980, Bill Howe provides plumbing, drain, heating, air conditioning, and restoration and flood services for homes and businesses throughout San Diego County.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/wilson-and-associates-cpas-san-diego",
+   "name": "Wilson & Associates, CPAs",
+   "gbp": "certified_public_accountant",
+   "phone": "(866) 785-4405",
+   "website": "https://wilsoncpa.net",
+   "street": "3525 Fourth Ave",
+   "city": "San Diego",
+   "blurb": "Wilson & Associates is a San Diego-based CPA firm providing tax, accounting and advisory services.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ],
+ "los-angeles": [
+  {
+   "id": "research/estey-and-bomberger-llp-los-angeles",
+   "name": "Estey & Bomberger, LLP",
+   "gbp": "lawyer",
+   "phone": "(213) 596-4855",
+   "website": "https://www.ebtrialattorneys.com",
+   "street": "445 S Figueroa St",
+   "city": "Los Angeles",
+   "zip": "90071",
+   "blurb": "Estey & Bomberger is a California personal injury trial firm with a downtown Los Angeles office on Figueroa Street.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/happy-smiles-los-angeles",
+   "name": "Happy Smiles",
+   "gbp": "dentist",
+   "phone": "(323) 529-0002",
+   "website": "https://happysmilesla.com",
+   "street": "1655 S Western Ave, Suite C",
+   "city": "Los Angeles",
+   "zip": "90006",
+   "blurb": "Happy Smiles is a Los Angeles dental clinic focused on family dentistry, implants and orthodontics, with bilingual staff and weekend hours.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/red-lilly-plumbing-los-angeles",
+   "name": "Red Lilly Plumbing",
+   "gbp": "plumber",
+   "phone": "(323) 319-4102",
+   "street": "1647 Beverly Blvd",
+   "city": "Los Angeles",
+   "zip": "90026",
+   "blurb": "Red Lilly Plumbing is a Los Angeles plumbing company based on Beverly Boulevard, handling residential plumbing repairs, drains and water heaters for homeowners across the city.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

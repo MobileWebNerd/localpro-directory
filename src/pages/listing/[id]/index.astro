@@ -1,0 +1,126 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getListings, getPosts, postUrl, businessSchema, listingUrl, claimUrl, type Listing } from '../../../lib/listings';
+import { cityUrl, stateUrl, categoryUrl, getCategory } from '../../../lib/locations';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const listings = await getListings();
+  return listings.map((listing) => ({ params: { id: listing.id }, props: { listing } }));
+}
+const { listing: l } = Astro.props as { listing: Listing };
+const d = l.data;
+const posts = await getPosts(l.id);
+const rendered = await Promise.all(posts.slice(0, 10).map(async (p) => ({ p, Content: (await render(p)).Content })));
+const cat = getCategory(l.group ?? '');
+const initials = d.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const s = d.social ?? {};
+const socialLinks = [
+  ['Facebook', s.facebook], ['Instagram', s.instagram], ['X', s.x], ['LinkedIn', s.linkedin], ['YouTube', s.youtube],
+  ['TikTok', s.tiktok], ['Pinterest', s.pinterest], ['Google Business', s.gbp], ['Yelp', s.yelp], ['BBB', s.bbb],
+  ...(s.other ?? []).map((u) => [new URL(u).hostname.replace('www.', ''), u]),
+].filter(([, u]) => !!u) as [string, string][];
+const addr = [d.address?.street, d.address?.city ?? l.cityObj.name, `${d.address?.state ?? l.cityObj.state.abbr} ${d.address?.zip ?? ''}`.trim()].filter(Boolean).join(', ');
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name} ${addr}`)}`;
+const place = `${l.cityObj.name}, ${l.cityObj.state.abbr}`;
+---
+<Base title={`${d.name} | ${l.gbpLabel} in ${place}`} description={(d.tagline ?? d.description).slice(0, 155)} schema={businessSchema(l, posts)} ogType="profile"
+  rss={{ title: `${d.name} updates`, href: `/feeds/${l.id}.xml` }}
+  crumbs={[{ name: l.cityObj.state.name, url: stateUrl(l.cityObj.state) }, { name: l.cityObj.name, url: cityUrl(l.cityObj) }, ...(cat ? [{ name: cat.name, url: categoryUrl(l.cityObj, cat.slug) }] : []), { name: d.name, url: listingUrl(l.id) }]}>
+  <section class="hero">
+    <div class="wrap biz-head">
+      <div class="biz-logo">{d.logo ? <img src={d.logo} alt={`${d.name} logo`} width="96" height="96" /> : initials}</div>
+      <div>
+        <span class="eyebrow">{cat?.icon} {l.gbpLabel} · {place}</span>
+        <h1 style="margin-bottom:6px">{d.name}
+          {d.tier === 'featured' && <span class="badge">Featured</span>}
+          {d.tier === 'exclusive' && <span class="badge exclusive">City Exclusive</span>}
+          {!d.claimed && <span class="badge unclaimed">Unclaimed</span>}
+        </h1>
+        {d.tagline && <p class="lead" style="margin:0">{d.tagline}</p>}
+        <div class="hero-actions">
+          {d.phone && <a class="btn" href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>Call {d.phone}</a>}
+          {d.website && <a class="btn btn-ghost" href={d.website} rel="noopener" target="_blank">Visit Website</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {!d.claimed && (
+        <div class="claim-banner">
+          <p><b>Is this your business?</b> This profile was created from publicly available information{d.verified ? ` (last checked ${d.verified})` : ''}. Claim it to update your details, add photos, link your social profiles and post updates.</p>
+          <a class="btn btn-sm btn-accent" href={claimUrl(l.id)}>Claim This Listing</a>
+        </div>
+      )}
+    </div>
+    <div class="wrap biz-layout">
+      <div>
+        {d.image && <img src={d.image} alt={d.name} style="border-radius:14px;margin-bottom:20px" />}
+        <div class="panel">
+          <h2 style="font-size:1.4rem">About {d.name}</h2>
+          <p style="white-space:pre-line">{d.description}</p>
+          {d.services.length > 0 && (<><h3>Services</h3><ul class="services">{d.services.map((x) => <li>{x}</li>)}</ul></>)}
+        </div>
+
+        {(d.claimed || rendered.length > 0) && <div class="panel" id="updates">
+          <h2 style="font-size:1.4rem">Latest updates <a href={`/feeds/${l.id}.xml`} style="font-size:.8rem;font-weight:600">RSS</a></h2>
+          {rendered.length === 0 && <p class="muted">No updates posted yet.</p>}
+          {rendered.map(({ p, Content }) => (
+            <article class="post">
+              <time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}</time>
+              <h3><a href={postUrl(p)}>{p.data.title}</a></h3>
+              {p.data.image && <img src={p.data.image} alt={p.data.title} loading="lazy" style="border-radius:10px;margin:8px 0" />}
+              <div class="prose"><Content /></div>
+              {p.data.link && <a href={p.data.link} rel="noopener" target="_blank">{p.data.cta ?? 'Learn more'} →</a>}
+            </article>
+          ))}
+        </div>}
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h3>Contact</h3>
+          <ul class="kv">
+            {d.phone && <li><b>Phone</b><a href={`tel:${d.phone.replace(/[^\d+]/g, '')}`}>{d.phone}</a></li>}
+            {d.email && <li><b>Email</b><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+            {d.website && <li><b>Website</b><a href={d.website} rel="noopener" target="_blank">{new URL(d.website).hostname.replace('www.', '')}</a></li>}
+            <li><b>Address</b><a href={mapUrl} rel="noopener" target="_blank">{addr}</a></li>
+            {d.priceRange && <li><b>Price</b>{d.priceRange}</li>}
+          </ul>
+        </div>
+        {socialLinks.length > 0 && (
+          <div class="panel">
+            <h3>Verified profiles</h3>
+            <div class="socials">{socialLinks.map(([n, u]) => <a href={u} rel="noopener me" target="_blank">{n}</a>)}</div>
+          </div>
+        )}
+        {d.hours.length > 0 && (
+          <div class="panel"><h3>Hours</h3><ul class="kv">{d.hours.map((h) => <li>{h}</li>)}</ul></div>
+        )}
+        <div class="panel">
+          <h3>Service area</h3>
+          <div class="link-cloud">
+            <a href={cityUrl(l.cityObj)}>{l.cityObj.name}</a>
+            {l.areas.map((c) => <a href={cityUrl(c)}>{c.name}</a>)}
+          </div>
+        </div>
+        <div class="panel" style="background:var(--bg-alt)">
+          <p style="margin:0 0 10px"><b>Is this your business?</b></p>
+          {d.claimed ? (
+            <>
+              <a class="btn btn-sm" href={`/post-update/?listing=${l.id}`}>Post an update</a>
+              <a class="btn btn-sm btn-ghost" style="margin-top:8px" href="/contact/">Edit listing details</a>
+            </>
+          ) : (
+            <>
+              <a class="btn btn-sm btn-accent" href={claimUrl(l.id)}>Claim this listing</a>
+              <a class="btn btn-sm btn-ghost" style="margin-top:8px" href={`/contact/?listing=${l.id}`}>Report incorrect info</a>
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

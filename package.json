@@ -1,0 +1,31 @@
+{
+  "name": "nationwide-directory",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "add-city": "node scripts/add-city.mjs",
+    "remove-city": "node scripts/remove-city.mjs",
+    "add-listing": "node scripts/add-listing.mjs",
+    "add-post": "node scripts/add-post.mjs",
+    "autopost": "node scripts/autopost.mjs",
+    "stats": "node scripts/stats.mjs",
+    "claim": "node scripts/claim.mjs",
+    "build:staging": "STAGING=1 astro build",
+    "import-osm": "node scripts/import-osm.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/abril-fatface": "^5.3.0",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "chicago": [
+  {
+   "id": "research/chicago-chiropractic-chicago",
+   "name": "Chicago Chiropractic",
+   "gbp": "chiropractor",
+   "phone": "(312) 337-4004",
+   "website": "https://chicago-chiropractic.com",
+   "street": "1 E Delaware Pl, Suite 401",
+   "city": "Chicago",
+   "zip": "60611",
+   "blurb": "A downtown Chicago pain management clinic operating since the late 1990s, Chicago Chiropractic combines chiropractic care, physical therapy, massage therapy and acupuncture in one practice.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/clifford-law-offices-chicago",
+   "name": "Clifford Law Offices",
+   "gbp": "lawyer",
+   "phone": "(312) 899-9090",
+   "website": "https://www.cliffordlaw.com",
+   "street": "120 N LaSalle St, 31st Floor",
+   "city": "Chicago",
+   "zip": "60602",
+   "blurb": "Established in 1984 by Robert A. Clifford, Clifford Law Offices is a Chicago personal injury firm handling wrongful death, medical malpractice and aviation cases.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/four-seasons-heating-air-conditioning-plumbing-and-electric-chicago",
+   "name": "Four Seasons Heating, Air Conditioning, Plumbing & Electric",
+   "gbp": "hvac_contractor",
+   "phone": "(773) 284-6161",
+   "website": "https://www.fourseasonsheatingcooling.com",
+   "street": "5701 W 73rd St",
+   "city": "Chicago",
+   "zip": "60638",
+   "blurb": "Started as a father and son business out of a Chicago garage in 1971, Four Seasons is headquartered on the city's Southwest Side and provides heating, cooling, plumbing, sewer and electrical service throughout Chicagoland.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

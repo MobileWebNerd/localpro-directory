@@ -1,0 +1,9 @@
+---
+interface Props { place: string; category?: string }
+const { place, category } = Astro.props;
+---
+<div class="empty">
+  <h3>{category ? `Be the first ${category.toLowerCase()} business listed in ${place}` : `Be the first business listed in ${place}`}</h3>
+  <p class="muted">This spot is open. The first business listed here gets the top position on this page.</p>
+  <a class="btn btn-accent" href="/get-listed/">Claim This Spot</a>
+</div>

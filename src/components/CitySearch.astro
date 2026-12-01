@@ -1,0 +1,36 @@
+---
+interface Props { placeholder?: string }
+const { placeholder = 'Search 500 cities, e.g. Tampa or Ohio' } = Astro.props;
+---
+<form class="search-box" role="search" data-city-search onsubmit="return false">
+  <input type="search" placeholder={placeholder} aria-label="Search cities" autocomplete="off" />
+</form>
+<ul class="search-results" data-city-results></ul>
+<script>
+  type Row = { n: string; s: string; a: string; u: string };
+  let data: Row[] | null = null;
+  const load = async (): Promise<Row[]> => (data ??= (await (await fetch("/search-index.json")).json()) as Row[]);
+  document.querySelectorAll<HTMLFormElement>('[data-city-search]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const out = form.nextElementSibling as HTMLUListElement;
+    input.addEventListener('focus', load, { once: true });
+    input.addEventListener('input', async () => {
+      const q = input.value.trim().toLowerCase();
+      const rows = await load();
+      out.innerHTML = '';
+      if (q.length < 2) return;
+      rows
+        .filter((r) => `${r.n} ${r.s} ${r.a}`.toLowerCase().includes(q))
+        .slice(0, 12)
+        .forEach((r) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = r.u;
+          a.textContent = `${r.n}, ${r.a}`;
+          li.appendChild(a);
+          out.appendChild(li);
+        });
+      if (!out.children.length) out.innerHTML = '<li class="muted">No match yet. Ask us to add your city.</li>';
+    });
+  });
+</script>

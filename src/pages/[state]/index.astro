@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getStates, cityUrl, stateUrl, type State } from '../../lib/locations';
+import { listingsForState } from '../../lib/listings';
+import { getPlaces } from '../../lib/places';
+import { stateIntro } from '../../lib/copy';
+import { CATEGORIES, SITE } from '../../site.config';
+
+export function getStaticPaths() {
+  return getStates().map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+const { state } = Astro.props as { state: State };
+const listings = (await listingsForState(state.slug)).filter((l) => l.data.tier !== 'standard').slice(0, 6);
+const places = getPlaces().filter((p) => p.cityObj.state === state);
+const count = (slug: string) => places.filter((p) => p.cityObj.slug === slug).length;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage',
+  name: `${state.name} Local Business Directory`, url: new URL(stateUrl(state), SITE.url).href,
+  about: { '@type': 'State', name: state.name },
+  hasPart: state.cities.map((c) => ({ '@type': 'WebPage', name: `${c.name}, ${state.abbr} Directory`, url: new URL(cityUrl(c), SITE.url).href })),
+};
+---
+<Base title={`${state.name} Local Business Directory | ${state.cities.length} Cities`} description={`Find trusted local businesses across ${state.name}, including ${state.cities.slice(0, 3).map((c) => c.name).join(', ')} and more. ${CATEGORIES.length} categories in every city.`} crumbs={[{ name: state.name, url: stateUrl(state) }]} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{state.name}</span>
+      <h1>{state.name} Business Directory</h1>
+      <p class="lead">{stateIntro(state)}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Cities in {state.name}</h2></div>
+      <div class="grid grid-cities">
+        {state.cities.map((c) => (
+          <a class="tile" href={cityUrl(c)}><b>{c.name}</b><small>{CATEGORIES.length} categories{count(c.slug) ? ` · ${count(c.slug)} businesses` : ''}</small></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  {listings.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><h2>Featured in {state.name}</h2></div>
+        <div class="biz-list">{listings.map((l) => <ListingCard listing={l} />)}</div>
+      </div>
+    </section>
+  )}
+  <section class="section"><div class="wrap"><CtaBand place={state.name} /></div></section>
+</Base>

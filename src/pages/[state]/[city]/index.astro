@@ -1,0 +1,103 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ListingCard from '../../../components/ListingCard.astro';
+import PlaceCard from '../../../components/PlaceCard.astro';
+import EmptyCity from '../../../components/EmptyCity.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { getAllCities, cityUrl, stateUrl, categoryUrl, nearbyCities, type City } from '../../../lib/locations';
+import { listingsForCity, getPosts, postUrl, listingUrl } from '../../../lib/listings';
+import { placesForCity } from '../../../lib/places';
+import { cityIntro, cityWhyCopy, cityFaq } from '../../../lib/copy';
+import { CATEGORIES, SITE } from '../../../site.config';
+
+export function getStaticPaths() {
+  return getAllCities().map((city) => ({ params: { state: city.state.slug, city: city.slug }, props: { city } }));
+}
+const { city } = Astro.props as { city: City };
+const place = `${city.name}, ${city.state.abbr}`;
+const listings = await listingsForCity(city);
+const places = placesForCity(city);
+const exclusive = listings.filter((l) => l.data.tier === 'exclusive');
+const ids = new Set(listings.map((l) => l.id));
+const posts = (await getPosts()).filter((p) => ids.has(p.data.listing)).slice(0, 3);
+const faq = cityFaq(city);
+const countIn = (slug: string) => listings.filter((l) => l.group === slug).length + places.filter((p) => p.group === slug).length;
+const sections = CATEGORIES.map((k) => ({ k, places: places.filter((p) => p.group === k.slug) })).filter((s) => s.places.length);
+const url = new URL(cityUrl(city), SITE.url).href;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${place} Local Business Directory`, url,
+    about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: city.state.name } } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: `Businesses in ${place}`,
+    itemListElement: [...listings.map((l) => ({ name: l.data.name, url: new URL(listingUrl(l.id), SITE.url).href })), ...places.map((p) => ({ name: p.name }))]
+      .map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={`${city.name}, ${city.state.abbr} Local Business Directory`} description={`Find trusted local businesses in ${place}: ${CATEGORIES.slice(0, 6).map((k) => k.name.toLowerCase()).join(', ')} and more, with contact details and recent updates.`} crumbs={[{ name: city.state.name, url: stateUrl(city.state) }, { name: city.name, url: cityUrl(city) }]} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{place}</span>
+      <h1>{city.name} Business Directory</h1>
+      <p class="lead">{cityIntro(city)}</p>
+      {exclusive.length > 0 && (
+        <p style="margin-top:16px"><span class="badge exclusive" style="margin-left:0">Spotlight</span> <a href={listingUrl(exclusive[0].id)}><b>{exclusive[0].data.name}</b></a> · {exclusive[0].data.tagline}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section-tight section">
+    <div class="wrap">
+      <div class="section-head"><h2>Browse {city.name} by category</h2></div>
+      <div class="grid grid-cats">
+        {CATEGORIES.map((k) => (
+          <a class="tile cat-tile" href={categoryUrl(city, k.slug)}>
+            <span class="icon">{k.icon}</span>
+            <span><b>{k.name}</b><small>{countIn(k.slug) ? `${countIn(k.slug)} listed` : 'Spot open'}</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Businesses in {city.name}</h2></div>
+      {listings.length === 0 && places.length === 0 && <EmptyCity place={place} />}
+      {listings.length > 0 && <div class="biz-list" style="margin-bottom:28px">{listings.map((l) => <ListingCard listing={l} />)}</div>}
+      {sections.map((s) => (
+        <div style="margin-bottom:28px">
+          <h3><a href={categoryUrl(city, s.k.slug)} style="text-decoration:none">{s.k.icon} {s.k.name}</a></h3>
+          <div class="biz-list">{s.places.map((p) => <PlaceCard place={p} />)}</div>
+        </div>
+      ))}
+      <div class="upsell">
+        <p><b>Own a business in {city.name}?</b> Featured businesses show above every listing on this page and their category page.</p>
+        <a class="btn btn-sm btn-accent" href="/get-listed/#plans">Get Featured</a>
+      </div>
+      <p style="margin-top:24px" class="muted">{cityWhyCopy(city)}</p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Latest from {city.name} businesses</h2></div>
+        <div class="grid grid-3">
+          {posts.map((p) => <a class="tile" href={postUrl(p)}><small>{p.data.date.toLocaleDateString('en-US', { timeZone: 'UTC' })}</small><b>{p.data.title}</b></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{city.name} directory FAQ</h2>
+      {faq.map((f) => <details><summary>{f.q}</summary><p style="margin-top:10px">{f.a}</p></details>)}
+      <h3 style="margin-top:44px">More cities in {city.state.name}</h3>
+      <div class="link-cloud">{nearbyCities(city).map((c) => <a href={cityUrl(c)}>{c.name}</a>)}<a href={stateUrl(city.state)}>All {city.state.name} cities →</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0"><div class="wrap"><CtaBand place={city.name} /></div></section>
+</Base>

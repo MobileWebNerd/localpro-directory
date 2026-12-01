@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CATEGORIES } from '../../site.config';
+import { getStates, categoryUrl } from '../../lib/locations';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((cat) => ({ params: { group: cat.slug }, props: { cat } }));
+}
+const { cat } = Astro.props as { cat: (typeof CATEGORIES)[number] };
+const states = getStates();
+---
+<Base title={`${cat.name} Near You | Find ${cat.name} in 500 Cities`} description={`Find local ${cat.name.toLowerCase()} in 500 cities across all 50 states: ${cat.examples.join(', ').toLowerCase()}.`} crumbs={[{ name: 'Categories', url: '/categories/' }, { name: cat.name, url: `/categories/${cat.slug}/` }]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{cat.icon} Category</span>
+      <h1>{cat.name} near you</h1>
+      <p class="lead">Choose your city to find local {cat.name.toLowerCase()}, including {cat.examples.slice(0, 4).join(', ').toLowerCase()}.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {states.map((s) => (
+        <div style="margin-bottom:30px">
+          <h3>{s.name}</h3>
+          <div class="link-cloud">{s.cities.map((c) => <a href={categoryUrl(c, cat.slug)}>{c.name}</a>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section" style="padding-top:0"><div class="wrap"><CtaBand category={cat.singular} /></div></section>
+</Base>

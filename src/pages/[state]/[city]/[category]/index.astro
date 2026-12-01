@@ -1,0 +1,72 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import ListingCard from '../../../../components/ListingCard.astro';
+import PlaceCard from '../../../../components/PlaceCard.astro';
+import EmptyCity from '../../../../components/EmptyCity.astro';
+import CtaBand from '../../../../components/CtaBand.astro';
+import { getAllCities, cityUrl, stateUrl, categoryUrl, nearbyCities, type City } from '../../../../lib/locations';
+import { listingsForCity, listingUrl } from '../../../../lib/listings';
+import { placesForCity } from '../../../../lib/places';
+import { categoryIntro, categoryTips } from '../../../../lib/copy';
+import { CATEGORIES, SITE } from '../../../../site.config';
+
+export function getStaticPaths() {
+  return getAllCities().flatMap((city) =>
+    CATEGORIES.map((cat) => ({ params: { state: city.state.slug, city: city.slug, category: cat.slug }, props: { city, cat } })),
+  );
+}
+const { city, cat } = Astro.props as { city: City; cat: (typeof CATEGORIES)[number] };
+const place = `${city.name}, ${city.state.abbr}`;
+const listings = await listingsForCity(city, cat.slug);
+const hasExclusive = listings.some((l) => l.data.tier === 'exclusive');
+const places = hasExclusive ? [] : placesForCity(city, cat.slug);
+const hasPaid = listings.some((l) => l.data.tier !== 'standard');
+const others = CATEGORIES.filter((k) => k.slug !== cat.slug);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `${cat.name} in ${place}`,
+  url: new URL(categoryUrl(city, cat.slug), SITE.url).href,
+  itemListElement: [...listings.map((l) => ({ name: l.data.name, url: new URL(listingUrl(l.id), SITE.url).href })), ...places.map((p) => ({ name: p.name }))]
+    .map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+};
+---
+<Base title={`${cat.name} in ${place}`} description={`Find local ${cat.name.toLowerCase()} in ${place}: ${cat.examples.slice(0, 3).join(', ').toLowerCase()} and more. Contact details, social profiles and recent updates.`} crumbs={[{ name: city.state.name, url: stateUrl(city.state) }, { name: city.name, url: cityUrl(city) }, { name: cat.name, url: categoryUrl(city, cat.slug) }]} schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">{cat.icon} {place}</span>
+      <h1>{cat.name} in {city.name}</h1>
+      <p class="lead">{categoryIntro(city, cat)}</p>
+      <div class="chips">{cat.examples.map((e) => <span class="chip">{e}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {listings.length === 0 && places.length === 0 && <EmptyCity place={place} category={cat.singular} />}
+      {(listings.length > 0 || places.length > 0) && (
+        <div class="biz-list">
+          {listings.map((l) => <ListingCard listing={l} />)}
+          {places.map((p) => <PlaceCard place={p} />)}
+        </div>
+      )}
+      {!hasPaid && (listings.length > 0 || places.length > 0) && (
+        <div class="upsell">
+          <p><b>Want the top spot?</b> Featured {cat.name.toLowerCase()} show above every listing on this page.</p>
+          <a class="btn btn-sm btn-accent" href="/get-listed/#plans">Get Featured</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>How to choose {cat.name.toLowerCase()} in {city.name}</h2>
+      <ul>{categoryTips(city, cat).map((t) => <li>{t}</li>)}</ul>
+      <h3 style="margin-top:36px">Other categories in {city.name}</h3>
+      <div class="link-cloud">{others.map((k) => <a href={categoryUrl(city, k.slug)}>{k.name}</a>)}</div>
+      <h3 style="margin-top:36px">{cat.name} in nearby {city.state.name} cities</h3>
+      <div class="link-cloud">{nearbyCities(city, 9).map((c) => <a href={categoryUrl(c, cat.slug)}>{cat.name} in {c.name}</a>)}</div>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap"><CtaBand place={city.name} category={cat.singular} /></div></section>
+</Base>

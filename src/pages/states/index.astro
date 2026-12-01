@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getStates, stateUrl, cityUrl } from '../../lib/locations';
+const states = getStates();
+---
+<Base title="Browse Local Businesses by State" description="Browse our local business directory by state. 50 states and 500 city hubs covering home services, health and wellness and professional services." crumbs={[{ name: 'States', url: '/states/' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1>All 50 states</h1>
+      <p class="muted">Choose a state, then pick a city to see local businesses.</p>
+      {states.map((s) => (
+        <div style="margin:28px 0">
+          <h2 style="font-size:1.3rem"><a href={stateUrl(s)}>{s.name}</a></h2>
+          <div class="link-cloud">{s.cities.map((c) => <a href={cityUrl(c)}>{c.name}</a>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

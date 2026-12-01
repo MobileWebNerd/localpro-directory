@@ -1,0 +1,43 @@
+{
+ "phoenix": [
+  {
+   "id": "research/larry-b-betts-cpa-phoenix",
+   "name": "Larry B. Betts, CPA",
+   "gbp": "certified_public_accountant",
+   "phone": "(602) 216-0076",
+   "website": "https://phxcpa.com",
+   "street": "7330 N 16th St, B102",
+   "city": "Phoenix",
+   "zip": "85020",
+   "blurb": "A CPA-owned Phoenix firm since 2006, Larry B. Betts, CPA provides tax preparation, bookkeeping and business consulting for small businesses.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/parker-and-sons-phoenix",
+   "name": "Parker & Sons",
+   "gbp": "hvac_contractor",
+   "phone": "(602) 273-7247",
+   "website": "https://www.parkerandsons.com",
+   "street": "3636 E Anne St",
+   "city": "Phoenix",
+   "zip": "85040",
+   "blurb": "Founded by Jack and Faye Parker in 1974, Parker & Sons is one of Arizona's oldest home service companies, providing cooling, heating, plumbing, electrical, water quality and insulation services across the Phoenix area.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/phoenix-family-dentistry-phoenix",
+   "name": "Phoenix Family Dentistry",
+   "gbp": "dentist",
+   "phone": "(602) 547-9007",
+   "website": "https://phoenixfamilydentistry.com",
+   "street": "13821 N 35th Dr, Ste 2",
+   "city": "Phoenix",
+   "zip": "85053",
+   "blurb": "Phoenix Family Dentistry offers preventive, cosmetic and restorative dental care for patients of all ages in north Phoenix.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

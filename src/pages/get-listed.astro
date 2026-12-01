@@ -1,0 +1,126 @@
+---
+import FormExtras from '../components/FormExtras.astro';
+import { formAttrs } from '../lib/forms';
+import Base from '../layouts/Base.astro';
+import { SITE, PLANS } from '../site.config';
+import { getStates } from '../lib/locations';
+import { gbpCategories } from '../lib/gbp';
+const states = getStates();
+const faq = [
+  { q: 'How fast does my listing go live?', a: 'Most listings are published within one business day after we receive your details.' },
+  { q: 'How do my social profiles get connected?', a: 'We add every profile you give us (Facebook, Instagram, LinkedIn, Google Business Profile, YouTube and more) to your listing as visible links and as schema.org sameAs data. That markup tells search engines these profiles all belong to the same business.' },
+  { q: 'How does auto-posting work?', a: 'Each update you post appears on your listing page, in the city hub, in our updates feed and in your own RSS feed. Featured plans can also push every update to your social accounts automatically through a webhook (Zapier, Make, Buffer and similar tools).' },
+  { q: 'Can I be listed in more than one city?', a: 'Yes. Add service areas to show your listing on other city pages in the same state, or buy a listing in each city you want to own.' },
+  { q: 'Can I cancel anytime?', a: 'Yes. Plans are month to month.' },
+];
+---
+<Base title="Get Your Business Listed" description={`List your business in ${SITE.name}. Connect your social profiles, auto-post updates and get found in your city.`} crumbs={[{ name: 'Get Listed', url: '/get-listed/' }]}
+  schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">For Local Businesses</span>
+      <h1>Get your business listed</h1>
+      <p class="lead">A profile page built for search, your social accounts connected with structured data, and an update feed that posts for you. Available in 500 cities across all 50 states.</p>
+      <div class="hero-actions"><a class="btn btn-accent" href="#apply">Claim Your Spot</a><a class="btn btn-ghost" href="#plans">See Plans</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <div class="tile"><h3>🔗 Social authority</h3><p class="muted" style="margin:0">Every social profile you own is linked from your listing and marked up as sameAs schema, so search engines can tie your profiles to your business.</p></div>
+        <div class="tile"><h3>⚡ Auto-posting</h3><p class="muted" style="margin:0">Post an update once. It goes live on your listing, your city hub, your RSS feed and, on Featured plans, your social channels.</p></div>
+        <div class="tile"><h3>📍 Local visibility</h3><p class="muted" style="margin:0">Show up on your city hub and category page with LocalBusiness structured data, breadcrumbs and internal links built in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="plans">
+    <div class="wrap">
+      <h2 class="center">Simple monthly plans</h2>
+      <p class="center muted" style="margin-bottom:34px">No contracts. Upgrade or cancel anytime.</p>
+      <div class="plans">
+        {PLANS.map((p) => (
+          <div class={`plan ${p.highlight ? 'hl' : ''}`}>
+            <h3>{p.name}</h3>
+            <div class="price">${p.price}<small>{p.period}</small></div>
+            <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+            <a class="btn" href={`#apply`} data-plan={p.id}>Choose {p.name}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply"><span id="claim"></span>
+    <div class="wrap">
+      <h2>Claim your listing</h2>
+      <p class="muted">Tell us about your business and we will set up your profile.</p>
+      <form class="form" {...formAttrs('get-listed')}>
+        <input type="hidden" name="form-name" value="get-listed" />
+        <input type="hidden" name="claim_listing" id="claim-listing" value="" />
+        <p id="claim-note" class="claim-banner" hidden></p>
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <FormExtras subject="New listing request" />
+        <div class="form-row">
+          <label>Business name<input name="business" required /></label>
+          <label>Your name<input name="name" required /></label>
+        </div>
+        <div class="form-row">
+          <label>Email<input type="email" name="email" required /></label>
+          <label>Phone<input type="tel" name="phone" /></label>
+        </div>
+        <div class="form-row">
+          <label>State
+            <select name="state" required>
+              <option value="">Select a state</option>
+              {states.map((s) => <option value={s.abbr}>{s.name}</option>)}
+            </select>
+          </label>
+          <label>City<input name="city" required placeholder="e.g. Port St. Lucie" /></label>
+        </div>
+        <div class="form-row">
+          <label>Google Business Profile category
+            <input name="gbp_category" list="gbp-list" required placeholder="Start typing, e.g. Plumber" autocomplete="off" />
+            <span class="hint">Any of the 4,000+ GBP categories. Use the same one as your Google profile.</span>
+          </label>
+          <label>Plan
+            <select name="plan" id="plan-select">{PLANS.map((p) => <option value={p.id}>{p.name} (${p.price}{p.period})</option>)}</select>
+          </label>
+        </div>
+        <label>Website<input type="url" name="website" placeholder="https://" /></label>
+        <label>Social profile links (one per line)<textarea name="socials" placeholder="https://facebook.com/yourbusiness&#10;https://instagram.com/yourbusiness"></textarea></label>
+        <label>Anything else?<textarea name="notes"></textarea></label>
+        <button class="btn btn-accent" type="submit">Submit My Listing</button>
+      </form>
+      <datalist id="gbp-list">{gbpCategories.map((c) => <option value={c[1]} />)}</datalist>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>Questions</h2>
+      {faq.map((f) => <details><summary>{f.q}</summary><p style="margin-top:10px">{f.a}</p></details>)}
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var id = q.get('claim');
+      if (!id) return;
+      var f = function (n) { return document.querySelector('[name="' + n + '"]'); };
+      document.getElementById('claim-listing').value = id;
+      ['business', 'city', 'phone', 'website'].forEach(function (k) { if (q.get(k)) f(k).value = q.get(k); });
+      if (q.get('state')) f('state').value = q.get('state');
+      if (q.get('gbp')) f('gbp_category').value = q.get('gbp');
+      var note = document.getElementById('claim-note');
+      note.hidden = false;
+      note.textContent = 'Claiming: ' + (q.get('business') || 'your business') + ' (' + (q.get('city') || '') + ', ' + (q.get('state') || '') + '). Pick a plan below and we will verify ownership and hand over the listing.';
+    })();
+  </script>
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>('[data-plan]').forEach((a) =>
+      a.addEventListener('click', () => { const s = document.getElementById('plan-select') as HTMLSelectElement; if (s) s.value = a.dataset.plan!; }),
+    );
+  </script>
+</Base>

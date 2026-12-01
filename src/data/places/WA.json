@@ -1,0 +1,42 @@
+{
+ "seattle": [
+  {
+   "id": "research/brettin-law-offices-seattle",
+   "name": "Brettin Law Offices",
+   "gbp": "lawyer",
+   "phone": "(206) 522-7100",
+   "website": "https://www.brettinlaw.com",
+   "street": "1833 N 105th St, Suite 101",
+   "city": "Seattle",
+   "zip": "98133",
+   "blurb": "Brettin Law Offices is a north Seattle firm focused on business sales and business law.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/seattle-chiropractic-and-wellness-center-seattle",
+   "name": "Seattle Chiropractic and Wellness Center",
+   "gbp": "chiropractor",
+   "phone": "(206) 826-1005",
+   "website": "https://seattlefamilychiro.com",
+   "street": "3611 Woodland Park Ave N",
+   "city": "Seattle",
+   "zip": "98103",
+   "blurb": "Seattle Chiropractic and Wellness Center is a Wallingford-area practice offering chiropractic, prenatal and pediatric care, acupuncture and laser therapy.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/south-west-plumbing-heating-air-and-electric-seattle",
+   "name": "South West Plumbing, Heating, Air & Electric",
+   "gbp": "plumber",
+   "phone": "(206) 932-1777",
+   "street": "825 S Stacy St",
+   "city": "Seattle",
+   "zip": "98134",
+   "blurb": "South West Plumbing is a Seattle company offering plumbing, drain cleaning, water heater, heating, air and electrical service, with licensed plumbers and a 24/7 dispatch team.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

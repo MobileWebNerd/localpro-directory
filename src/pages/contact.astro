@@ -1,0 +1,30 @@
+---
+import FormExtras from '../components/FormExtras.astro';
+import { formAttrs } from '../lib/forms';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+---
+<Base title="Contact Us" description={`Contact ${SITE.name} about listings, updates or advertising.`} crumbs={[{ name: 'Contact', url: '/contact/' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p class="muted">Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or call {SITE.phone}. Or send a message below.</p>
+      <form class="form" {...formAttrs('contact')}>
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <FormExtras subject="Contact message" />
+        <div class="form-row">
+          <label>Name<input name="name" required /></label>
+          <label>Email<input type="email" name="email" required /></label>
+        </div>
+        <label>Business listing URL (if updating a listing)<input name="listing" id="listing-field" /></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+    const id = new URLSearchParams(location.search).get('listing');
+    if (id) document.getElementById('listing-field').value = location.origin + '/listing/' + id + '/';
+  </script>
+</Base>

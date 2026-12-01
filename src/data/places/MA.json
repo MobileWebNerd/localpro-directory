@@ -1,0 +1,43 @@
+{
+ "boston": [
+  {
+   "id": "research/boston-standard-company-boston",
+   "name": "Boston Standard Company",
+   "gbp": "plumber",
+   "phone": "(617) 288-2911",
+   "website": "https://bostonstandardplumbing.com",
+   "street": "267 Libbey Pkwy, Suite A",
+   "city": "Weymouth",
+   "zip": "02189",
+   "blurb": "Boston Standard provides plumbing, heating and cooling service to homes across Boston and the South Shore.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/center-plaza-dental-boston",
+   "name": "Center Plaza Dental",
+   "gbp": "dentist",
+   "phone": "(617) 227-8536",
+   "website": "https://centerplazadental.com",
+   "street": "2 Center Plaza, #100",
+   "city": "Boston",
+   "zip": "02108",
+   "blurb": "Center Plaza Dental is a downtown Boston dental practice that has served the community since 1967.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/joel-h-schwartz-pc-boston",
+   "name": "Joel H. Schwartz, P.C.",
+   "gbp": "lawyer",
+   "phone": "(617) 742-1170",
+   "website": "https://www.joelhschwartz.com",
+   "street": "1 Washington Mall, #16",
+   "city": "Boston",
+   "zip": "02108",
+   "blurb": "Joel H. Schwartz, P.C. is a Boston personal injury firm near Government Center, with additional offices in Framingham and Brockton.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

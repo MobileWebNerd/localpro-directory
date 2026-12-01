@@ -1,0 +1,169 @@
+# Directory Admin (Decap CMS) at https://yourdomain.com/admin/
+# Lets you add listings, post updates and add cities from the browser. Every save commits to GitHub and triggers a rebuild.
+#
+# BACKEND SETUP (pick one):
+#  A) GitHub + Netlify (recommended): set "repo" below to your GitHub repo, deploy on Netlify,
+#     then Netlify > Site configuration > Access & security > OAuth > Install provider > GitHub.
+#  B) Local editing with no login: run "npx decap-server" in one terminal and "npm run dev" in another,
+#     then open http://localhost:4321/admin/ (local_backend below handles this).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO
+  branch: main
+  commit_messages:
+    create: "Add {{collection}} {{slug}}"
+    update: "Update {{collection}} {{slug}}"
+local_backend: true
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://www.example-directory.com
+display_url: https://www.example-directory.com
+
+collections:
+  - name: posts
+    label: "Updates (Auto-Posts)"
+    label_singular: Update
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{listing}}-{{year}}-{{month}}-{{day}}-{{title}}"
+    summary: "{{date}} · {{listing}} · {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Business, name: listing, widget: relation, collection: listings, value_field: "{{slug}}", search_fields: [name, city], display_fields: ["{{name}} ({{city}}, {{state}})"] }
+      - { label: Title, name: title, widget: string }
+      - { label: "Publish date (future = scheduled)", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: "Button link", name: link, widget: string, required: false }
+      - { label: "Button text", name: cta, widget: string, required: false }
+      - { label: Draft, name: draft, widget: boolean, default: false, required: false }
+      - { label: "Update text", name: body, widget: markdown }
+
+  - name: listings
+    label: "Business Listings"
+    label_singular: Listing
+    folder: src/content/listings
+    extension: json
+    format: json
+    create: true
+    identifier_field: name
+    slug: "{{name}}-{{city}}"
+    summary: "{{name}} · {{city}}, {{state}} · {{tier}}"
+    fields:
+      - { label: "Business name", name: name, widget: string }
+      - label: State
+        name: state
+        widget: select
+        options:
+              - AL
+              - AK
+              - AZ
+              - AR
+              - CA
+              - CO
+              - CT
+              - DE
+              - FL
+              - GA
+              - HI
+              - ID
+              - IL
+              - IN
+              - IA
+              - KS
+              - KY
+              - LA
+              - ME
+              - MD
+              - MA
+              - MI
+              - MN
+              - MS
+              - MO
+              - MT
+              - NE
+              - NV
+              - NH
+              - NJ
+              - NM
+              - NY
+              - NC
+              - ND
+              - OH
+              - OK
+              - OR
+              - PA
+              - RI
+              - SC
+              - SD
+              - TN
+              - TX
+              - UT
+              - VT
+              - VA
+              - WA
+              - WV
+              - WI
+              - WY
+      - { label: "City (must match a city in Locations)", name: city, widget: string }
+      - { label: "Also serves (other cities in same state)", name: serviceAreas, widget: list, required: false, default: [] }
+      - { label: "Google Business Profile category id (e.g. plumber, hair_salon, dentist; full list in src/data/gbp-categories.json)", name: gbpCategory, widget: string }
+      - { label: "Tags / niches", name: tags, widget: list, required: false, default: [] }
+      - { label: Plan, name: tier, widget: select, options: [standard, featured, exclusive], default: standard }
+      - { label: "Active (uncheck to hide)", name: active, widget: boolean, default: true }
+      - { label: "Claimed by the business (uncheck for showcase listings)", name: claimed, widget: boolean, default: true }
+      - { label: "Public info last checked (YYYY-MM-DD)", name: verified, widget: string, required: false }
+      - { label: Tagline, name: tagline, widget: string, required: false }
+      - { label: Description, name: description, widget: text }
+      - { label: Phone, name: phone, widget: string, required: false }
+      - { label: Email, name: email, widget: string, required: false }
+      - { label: Website, name: website, widget: string, required: false }
+      - label: Address
+        name: address
+        widget: object
+        required: false
+        fields:
+          - { label: Street, name: street, widget: string, required: false }
+          - { label: City, name: city, widget: string, required: false }
+          - { label: State, name: state, widget: string, required: false }
+          - { label: ZIP, name: zip, widget: string, required: false }
+      - { label: "Hours (e.g. Mo-Fr 08:00-17:00)", name: hours, widget: list, required: false, default: [] }
+      - { label: Services, name: services, widget: list, required: false, default: [] }
+      - { label: Logo, name: logo, widget: image, required: false }
+      - { label: "Cover image", name: image, widget: image, required: false }
+      - { label: "Price range ($, $$, $$$)", name: priceRange, widget: string, required: false }
+      - label: "Social profiles (become sameAs schema)"
+        name: social
+        widget: object
+        fields:
+          - { label: "Facebook", name: facebook, widget: string, required: false }
+          - { label: "Instagram", name: instagram, widget: string, required: false }
+          - { label: "X / Twitter", name: x, widget: string, required: false }
+          - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+          - { label: "YouTube", name: youtube, widget: string, required: false }
+          - { label: "TikTok", name: tiktok, widget: string, required: false }
+          - { label: "Pinterest", name: pinterest, widget: string, required: false }
+          - { label: "Google Business Profile", name: gbp, widget: string, required: false }
+          - { label: "Yelp", name: yelp, widget: string, required: false }
+          - { label: "BBB", name: bbb, widget: string, required: false }
+          - { label: "Other profile URLs", name: other, widget: list, required: false, default: [] }
+      - { label: "Client webhooks for auto-posting (optional)", name: webhooks, widget: list, required: false, default: [] }
+      - { label: "Joined", name: joined, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+
+  - name: settings
+    label: "Locations"
+    files:
+      - name: locations
+        label: "States & Cities (add a city = new hub + category pages)"
+        file: src/data/locations.json
+        format: json
+        fields:
+          - label: States
+            name: states
+            widget: list
+            summary: "{{fields.name}} ({{fields.abbr}})"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Abbreviation, name: abbr, widget: string }
+              - { label: Cities, name: cities, widget: list, field: { label: City, name: city, widget: string } }

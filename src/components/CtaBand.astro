@@ -1,0 +1,12 @@
+---
+interface Props { place?: string; category?: string }
+const { place, category } = Astro.props;
+const where = place ? ` in ${place}` : '';
+---
+<div class="cta-band">
+  <div>
+    <h2>{category ? `Own a ${category.toLowerCase()} business${where}?` : `Own a local business${where}?`}</h2>
+    <p>Claim your free profile or get featured at the top of your city page. Connect your social profiles and auto-post updates from one place.</p>
+  </div>
+  <a class="btn btn-light" href="/get-listed/">List Your Business</a>
+</div>

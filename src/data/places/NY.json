@@ -1,0 +1,40 @@
+{
+ "new-york-city": [
+  {
+   "id": "research/howard-a-gessner-cpa-new-york-city",
+   "name": "Howard A. Gessner, CPA",
+   "gbp": "certified_public_accountant",
+   "street": "622 3rd Ave",
+   "city": "New York",
+   "zip": "10017",
+   "blurb": "A Midtown Manhattan accounting practice serving clients since 1995, offering tax and accounting services along with estate planning and audit assistance.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/pico-family-chiropractic-center-new-york-city",
+   "name": "Pico Family Chiropractic Center",
+   "gbp": "chiropractor",
+   "phone": "(212) 765-1333",
+   "street": "162 W 56th St, Suite 205",
+   "city": "New York",
+   "zip": "10019",
+   "blurb": "Pico Family Chiropractic Center is a Midtown Manhattan chiropractic office on West 56th Street.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/vigilante-plumbing-and-heating-new-york-city",
+   "name": "Vigilante Plumbing and Heating",
+   "gbp": "plumber",
+   "phone": "(718) 522-6111",
+   "website": "https://www.vigilante.com",
+   "street": "195 Douglass Street",
+   "city": "Brooklyn",
+   "zip": "11217",
+   "blurb": "A fourth-generation family business operating since 1927, Vigilante provides heating, air conditioning and plumbing service across New York City. The company is staffed by NYC licensed master plumbers.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

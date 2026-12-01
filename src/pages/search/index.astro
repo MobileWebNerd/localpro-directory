@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import CitySearch from '../../components/CitySearch.astro';
+---
+<Base title="Find Your City" description="Search 500 city hubs across all 50 states to find trusted local businesses near you." crumbs={[{ name: 'Search', url: '/search/' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Find your city</h1>
+      <p class="muted">Type a city or state name.</p>
+      <CitySearch />
+      <script is:inline>
+        const q = new URLSearchParams(location.search).get('q');
+        if (q) { const i = document.querySelector('[data-city-search] input'); i.value = q; i.dispatchEvent(new Event('input')); }
+      </script>
+    </div>
+  </section>
+</Base>

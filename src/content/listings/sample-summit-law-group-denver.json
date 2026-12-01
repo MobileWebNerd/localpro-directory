@@ -1,0 +1,32 @@
+{
+  "name": "Summit Law Group (Sample)",
+  "state": "CO",
+  "city": "Denver",
+  "serviceAreas": [
+    "Aurora",
+    "Lakewood"
+  ],
+  "tags": [
+    "Attorneys",
+    "Personal Injury"
+  ],
+  "tier": "standard",
+  "tagline": "Personal injury and business law for Denver metro clients.",
+  "description": "SAMPLE LISTING. Replace or delete this file before launch.\n\nSummit Law Group represents injured clients and small businesses throughout the Denver metro area.",
+  "phone": "(555) 555-0142",
+  "website": "https://example.com",
+  "address": {
+    "city": "Denver",
+    "state": "CO"
+  },
+  "services": [
+    "Personal Injury",
+    "Business Formation",
+    "Contract Review"
+  ],
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/example"
+  },
+  "joined": "2026-09-20",
+  "gbpCategory": "lawyer"
+}

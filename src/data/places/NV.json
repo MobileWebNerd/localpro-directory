@@ -1,0 +1,43 @@
+{
+ "las-vegas": [
+  {
+   "id": "research/benson-and-bingham-las-vegas",
+   "name": "Benson & Bingham",
+   "gbp": "lawyer",
+   "phone": "(702) 382-9797",
+   "website": "https://www.bensonbingham.com",
+   "street": "626 S 10th St",
+   "city": "Las Vegas",
+   "zip": "89101",
+   "blurb": "Benson & Bingham is a Las Vegas car accident and personal injury firm with offices across the valley and northern Nevada.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/hudson-family-dental-las-vegas",
+   "name": "Hudson Family Dental",
+   "gbp": "dentist",
+   "phone": "(702) 991-9999",
+   "website": "https://hudsonfamilydentallv.com",
+   "street": "7603 W Grand Teton Dr, #140",
+   "city": "Las Vegas",
+   "zip": "89131",
+   "blurb": "Hudson Family Dental is a northwest Las Vegas family practice offering preventive, cosmetic and emergency dental care, with weekend hours.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/sierra-air-conditioning-and-plumbing-las-vegas",
+   "name": "Sierra Air Conditioning & Plumbing",
+   "gbp": "hvac_contractor",
+   "phone": "(702) 896-6779",
+   "website": "https://sierracoolslv.com",
+   "street": "4210 W Patrick Ln",
+   "city": "Las Vegas",
+   "zip": "89118",
+   "blurb": "A locally operated family business with more than 30 years of experience, Sierra provides air conditioning, heating, plumbing and indoor air quality service across the Las Vegas Valley.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

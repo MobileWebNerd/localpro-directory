@@ -1,0 +1,42 @@
+{
+ "denver": [
+  {
+   "id": "research/gheen-and-co-cpa-denver",
+   "name": "Gheen & Co., CPA",
+   "gbp": "certified_public_accountant",
+   "website": "https://www.cpa-firm-denver.com",
+   "street": "44 Cook Street, Suite 100",
+   "city": "Denver",
+   "zip": "80206",
+   "blurb": "Founded in 2010, Gheen & Co. is a Denver CPA firm specializing in accounting and tax strategy for medical professionals, dentists, veterinarians and business owners.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/hampden-family-dental-denver",
+   "name": "Hampden Family Dental",
+   "gbp": "dentist",
+   "phone": "(303) 337-5385",
+   "website": "https://hampdenfamilydental.com",
+   "street": "7159 E Hampden Ave",
+   "city": "Denver",
+   "zip": "80224",
+   "blurb": "Hampden Family Dental is a full-service family dental practice in southeast Denver offering preventive, restorative and cosmetic care.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/plumbline-services-denver",
+   "name": "Plumbline Services",
+   "gbp": "plumber",
+   "phone": "(303) 436-2525",
+   "website": "https://plumblineservices.com",
+   "street": "7000 S Potomac St",
+   "city": "Centennial",
+   "zip": "80112",
+   "blurb": "Plumbline Services has served Denver metro homeowners since 1998 with plumbing, heating, cooling, drain and electrical service, plus 24/7 emergency repairs.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

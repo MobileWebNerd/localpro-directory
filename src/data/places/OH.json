@@ -1,0 +1,41 @@
+{
+ "columbus": [
+  {
+   "id": "research/harper-and-company-cpa-plus-columbus",
+   "name": "Harper & Company CPA Plus",
+   "gbp": "certified_public_accountant",
+   "phone": "(614) 456-7222",
+   "website": "https://www.harpercpaplus.com",
+   "street": "1396 King Ave",
+   "city": "Columbus",
+   "zip": "43212",
+   "blurb": "Harper & Company CPA Plus is a Columbus accounting and tax firm on King Avenue.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/reilly-chiropractic-health-and-fitness-columbus",
+   "name": "Reilly Chiropractic Health & Fitness",
+   "gbp": "chiropractor",
+   "street": "1245 W 5th Ave",
+   "city": "Columbus",
+   "zip": "43212",
+   "blurb": "Reilly Chiropractic has offered chiropractic care, rehabilitation and wellness services in Columbus for more than 20 years.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/the-waterworks-columbus",
+   "name": "The Waterworks",
+   "gbp": "plumber",
+   "phone": "(614) 490-2149",
+   "website": "https://www.thewaterworks.com",
+   "street": "550 Schrock Rd",
+   "city": "Columbus",
+   "zip": "43229",
+   "blurb": "Headquartered in Columbus, The Waterworks is a Central Ohio plumbing, drain and HVAC company serving homeowners, businesses and municipalities, with 24/7 emergency service.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

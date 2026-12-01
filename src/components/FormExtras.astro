@@ -1,0 +1,15 @@
+---
+import { SITE } from '../site.config';
+interface Props { subject: string }
+const { subject } = Astro.props;
+const formsubmit = SITE.formEndpoint.includes('formsubmit.co');
+---
+{formsubmit && (
+  <>
+    <input type="hidden" name="_subject" value={`${SITE.name}: ${subject}`} />
+    <input type="hidden" name="_template" value="table" />
+    <input type="hidden" name="_captcha" value="false" />
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+    <input type="hidden" name="_next" value="/thanks/" data-next />
+  </>
+)}

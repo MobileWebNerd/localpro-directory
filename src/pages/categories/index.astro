@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES } from '../../site.config';
+---
+<Base title="Browse All Categories" description={`Browse ${CATEGORIES.length} local business categories across 500 cities in all 50 states.`} crumbs={[{ name: 'Categories', url: '/categories/' }]}>
+  <section class="hero"><div class="wrap"><span class="eyebrow">Categories</span><h1>Every category, every city</h1><p class="lead">Pick a category to see it in all 500 city hubs. Businesses can list under any of the 4,000+ Google Business Profile categories.</p></div></section>
+  <section class="section">
+    <div class="wrap grid grid-cats">
+      {CATEGORIES.map((k) => (
+        <a class="tile cat-tile" href={`/categories/${k.slug}/`}><span class="icon">{k.icon}</span><span><b>{k.name}</b><small>{k.examples.slice(0, 3).join(', ')}</small></span></a>
+      ))}
+    </div>
+  </section>
+</Base>

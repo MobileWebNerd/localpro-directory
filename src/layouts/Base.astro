@@ -1,0 +1,145 @@
+---
+import { SITE, CATEGORIES } from '../site.config';
+import '../styles/global.css';
+
+interface Crumb { name: string; url: string }
+interface Props {
+  title: string;
+  description: string;
+  schema?: object | object[];
+  crumbs?: Crumb[];
+  noindex?: boolean;
+  ogType?: string;
+  rss?: { title: string; href: string };
+}
+const { title, description, schema, crumbs = [], noindex: noindexProp = false, ogType = 'website', rss } = Astro.props;
+const staging = import.meta.env.STAGING === '1' || process.env.STAGING === '1';
+const noindex = noindexProp || staging;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const t = SITE.theme;
+
+const schemas: object[] = [];
+if (schema) schemas.push(...(Array.isArray(schema) ? schema : [schema]));
+if (crumbs.length) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', url: '/' }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.url, SITE.url).href,
+    })),
+  });
+}
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex,follow" />}
+  <meta property="og:type" content={ogType} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="alternate" type="application/rss+xml" title={`${SITE.name} Updates`} href="/feeds/all.xml" />
+  {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
+  <style set:html={`:root{--brand:${t.brand};--brand-dark:${t.brandDark};--accent:${t.accent};--ink:${t.ink};--muted:${t.muted};--bg:${t.bg};--bg-alt:${t.bgAlt};--border:${t.border}}`}></style>
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  {SITE.ga4 && (
+    <>
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`}></script>
+      <script is:inline define:vars={{ id: SITE.ga4 }}>
+        window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', id);
+      </script>
+    </>
+  )}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="logo"><span class="logo-mark">{SITE.logoText.slice(0, 1)}</span>{SITE.logoText}</a>
+      <nav class="main-nav">
+        <a href="/states/">Browse Cities</a>
+        <a href="/search/">Search</a>
+        <a href="/updates/">Updates</a>
+        <a href="/get-listed/" class="btn btn-sm">List Your Business</a>
+      </nav>
+    </div>
+  </header>
+
+  {crumbs.length > 0 && (
+    <nav class="crumbs wrap" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {crumbs.map((c, i) => (
+        <>
+          <span>/</span>
+          {i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.url}>{c.name}</a>}
+        </>
+      ))}
+    </nav>
+  )}
+
+  <main><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="/" class="logo"><span class="logo-mark">{SITE.logoText.slice(0, 1)}</span>{SITE.logoText}</a>
+        <p>{SITE.tagline}.</p>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.phone}</p>
+      </div>
+      <div>
+        <h4>Popular</h4>
+        {CATEGORIES.slice(0, 8).map((k) => <a href={`/categories/${k.slug}/`}>{k.name}</a>)}
+        <a href="/categories/">All categories</a>
+      </div>
+      <div>
+        <h4>Directory</h4>
+        <a href="/states/">All 50 States</a>
+        <a href="/search/">City Search</a>
+        <a href="/updates/">Business Updates</a>
+        <a href="/feeds/all.xml">RSS Feed</a>
+      </div>
+      <div>
+        <h4>Businesses</h4>
+        <a href="/get-listed/">List Your Business</a>
+        <a href="/get-listed/#plans">Pricing</a>
+        <a href="/get-listed/#claim">Claim a Listing</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© {year} {SITE.name}. All rights reserved.</span>
+      <span>Some business data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL).</span>
+    </div>
+  </footer>
+  <script is:inline>
+    document.querySelectorAll('input[data-next]').forEach(function (i) { i.value = location.origin + '/thanks/'; });
+    // Zero-setup forms: when no form endpoint is configured, submissions open the visitor's email app.
+    document.querySelectorAll('form[data-email-form]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var lines = [];
+        new FormData(form).forEach(function (v, k) {
+          if (k === 'bot-field' || k === 'form-name' || typeof v !== 'string' || !v) return;
+          lines.push(k.replace(/[_-]/g, ' ') + ': ' + v);
+        });
+        var subject = 'Website form: ' + (form.getAttribute('name') || 'inquiry');
+        window.location.href = 'mailto:' + form.dataset.emailForm + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        setTimeout(function () { window.location.href = '/thanks/'; }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>

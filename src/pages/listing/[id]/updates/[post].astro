@@ -1,0 +1,40 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getListings, getPosts, listingUrl, postUrl, postSlug, type Listing, type Post } from '../../../../lib/listings';
+import { cityUrl, stateUrl } from '../../../../lib/locations';
+import { SITE } from '../../../../site.config';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const listings = await getListings();
+  const posts = await getPosts();
+  return posts.flatMap((post) => {
+    const listing = listings.find((l) => l.id === post.data.listing);
+    return listing ? [{ params: { id: listing.id, post: postSlug(post) }, props: { post, listing } }] : [];
+  });
+}
+const { post, listing: l } = Astro.props as { post: Post; listing: Listing };
+const { Content } = await render(post);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.data.title,
+  datePublished: post.data.date.toISOString(), url: new URL(postUrl(post), SITE.url).href,
+  image: post.data.image ? new URL(post.data.image, SITE.url).href : undefined,
+  author: { '@id': `${SITE.url}${listingUrl(l.id)}#business` },
+  publisher: { '@type': 'Organization', name: l.data.name, url: l.data.website || `${SITE.url}${listingUrl(l.id)}` },
+};
+const desc = (post.body ?? '').replace(/[#*_>\[\]()!`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 155);
+---
+<Base title={`${post.data.title} | ${l.data.name}`} description={desc || post.data.title} schema={schema} ogType="article"
+  crumbs={[{ name: l.cityObj.state.name, url: stateUrl(l.cityObj.state) }, { name: l.cityObj.name, url: cityUrl(l.cityObj) }, { name: l.data.name, url: listingUrl(l.id) }, { name: 'Update', url: postUrl(post) }]}>
+  <section class="section">
+    <div class="wrap" style="max-width:780px">
+      <span class="eyebrow">Update from <a href={listingUrl(l.id)}>{l.data.name}</a></span>
+      <h1>{post.data.title}</h1>
+      <p class="muted">{post.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })} · {l.cityObj.name}, {l.cityObj.state.abbr}</p>
+      {post.data.image && <img src={post.data.image} alt={post.data.title} style="border-radius:14px;margin:12px 0 20px" />}
+      <div class="prose"><Content /></div>
+      {post.data.link && <p><a class="btn" href={post.data.link} rel="noopener" target="_blank">{post.data.cta ?? 'Learn more'}</a></p>}
+      <p style="margin-top:30px"><a href={listingUrl(l.id)}>← Back to {l.data.name}</a></p>
+    </div>
+  </section>
+</Base>

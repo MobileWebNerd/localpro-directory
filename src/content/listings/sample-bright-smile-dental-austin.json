@@ -1,0 +1,38 @@
+{
+  "name": "Bright Smile Dental (Sample)",
+  "state": "TX",
+  "city": "Austin",
+  "tags": [
+    "Dentists",
+    "Cosmetic Dentistry"
+  ],
+  "tier": "exclusive",
+  "tagline": "Gentle family and cosmetic dentistry in Austin.",
+  "description": "SAMPLE LISTING. Replace or delete this file before launch.\n\nBright Smile Dental offers cleanings, whitening, Invisalign and same-day crowns for families across Austin.",
+  "phone": "(555) 555-0188",
+  "website": "https://example.com",
+  "address": {
+    "street": "456 Sample Ave",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "hours": [
+    "Mo-Th 08:00-17:00",
+    "Fr 08:00-13:00"
+  ],
+  "services": [
+    "Cleanings",
+    "Whitening",
+    "Invisalign",
+    "Crowns",
+    "Implants"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/example",
+    "instagram": "https://www.instagram.com/example",
+    "linkedin": "https://www.linkedin.com/company/example"
+  },
+  "joined": "2026-10-15",
+  "gbpCategory": "dentist"
+}

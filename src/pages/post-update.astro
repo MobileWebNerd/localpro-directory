@@ -1,0 +1,44 @@
+---
+import FormExtras from '../components/FormExtras.astro';
+import { formAttrs, emailMode } from '../lib/forms';
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+import { getListings } from '../lib/listings';
+const listings = await getListings();
+---
+<Base title="Post a Business Update" description="Listed businesses can submit updates, offers and news to publish on their directory profile and social channels." noindex crumbs={[{ name: 'Post an Update', url: '/post-update/' }]}>
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">For listed businesses</span>
+      <h1>Post an update</h1>
+      <p class="muted">Share an offer, announcement or news. Approved updates publish to your listing, your city hub, your RSS feed and (on Featured plans) your connected social accounts.</p>
+      <form class="form" {...formAttrs('post-update')} enctype={emailMode() ? undefined : "multipart/form-data"}>
+        <input type="hidden" name="form-name" value="post-update" />
+        <p hidden><label>Leave blank <input name="bot-field" /></label></p>
+        <FormExtras subject="New business update" />
+        <label>Your business
+          <select name="listing" id="listing-select" required>
+            <option value="">Select your listing</option>
+            {listings.map((l) => <option value={l.id}>{l.data.name} ({l.cityObj.name}, {l.cityObj.state.abbr})</option>)}
+          </select>
+        </label>
+        <label>Account email (must match your listing)<input type="email" name="email" required /></label>
+        <label>Update title<input name="title" required maxlength="120" /></label>
+        <label>Update text<textarea name="body" required maxlength="2000"></textarea></label>
+        <div class="form-row">
+          <label>Button link (optional)<input type="url" name="link" placeholder="https://" /></label>
+          <label>Button text (optional)<input name="cta" placeholder="Book now" /></label>
+        </div>
+        <div class="form-row">
+          {emailMode() ? <label>Image link (optional)<input type="url" name="image" placeholder="https://" /></label> : <label>Image (optional)<input type="file" name="image" accept="image/*" /></label>}
+          <label>Publish on (optional)<input type="date" name="date" /></label>
+        </div>
+        <button class="btn btn-accent" type="submit">Submit Update</button>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+    const id = new URLSearchParams(location.search).get('listing');
+    if (id) { const s = document.getElementById('listing-select'); if (s) s.value = id; }
+  </script>
+</Base>

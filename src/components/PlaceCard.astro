@@ -1,0 +1,30 @@
+---
+import type { PlaceView } from '../lib/places';
+import { osmUrl } from '../lib/places';
+interface Props { place: PlaceView }
+const { place: p } = Astro.props;
+const initials = p.name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const addr = [p.street, p.city ?? p.cityObj.name, `${p.cityObj.state.abbr} ${p.zip ?? ''}`.trim()].filter(Boolean).join(', ');
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${addr}`)}`;
+const tel = p.phone?.replace(/[^\d+]/g, '');
+const claim = `/get-listed/?${new URLSearchParams({ claim: p.id, business: p.name, city: p.cityObj.name, state: p.cityObj.state.abbr, gbp: p.gbpLabel, phone: p.phone ?? '', website: p.website ?? '' })}#apply`;
+const src = osmUrl(p);
+---
+<article class="biz is-unclaimed">
+  <div class="mono">{initials}</div>
+  <div>
+    <h3>{p.name}<span class="badge unclaimed">Unclaimed</span></h3>
+    <div class="meta">{p.gbpLabel} · {p.cityObj.name}, {p.cityObj.state.abbr}</div>
+    {p.blurb && <p>{p.blurb}</p>}
+    <div class="nap">
+      <a href={map} rel="noopener" target="_blank">{addr}</a>
+      {p.phone && <a href={`tel:${tel}`}>{p.phone}</a>}
+      {p.website && <a href={p.website} rel="noopener nofollow" target="_blank">Website</a>}
+    </div>
+  </div>
+  <div class="cta">
+    <a class="btn btn-sm btn-accent" href={claim}>Claim This Listing</a>
+    <a class="claim-link" href={`/contact/?listing=${encodeURIComponent(p.name + ', ' + p.cityObj.name)}`}>Report an issue</a>
+    {src && <a class="claim-link" style="color:var(--muted)" href={src} rel="noopener nofollow" target="_blank">Source: OSM</a>}
+  </div>
+</article>

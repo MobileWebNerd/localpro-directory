@@ -1,0 +1,43 @@
+{
+ "atlanta": [
+  {
+   "id": "research/ansley-midtown-dental-atlanta",
+   "name": "Ansley Midtown Dental",
+   "gbp": "dentist",
+   "phone": "(404) 873-2957",
+   "website": "https://ansleymidtowndental.com",
+   "street": "222 12th St NE, #1A",
+   "city": "Atlanta",
+   "zip": "30309",
+   "blurb": "Ansley Midtown Dental is a family-focused dental practice in Midtown Atlanta.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/atlanta-cpa-accounting-firm-atlanta",
+   "name": "Atlanta CPA Accounting Firm",
+   "gbp": "certified_public_accountant",
+   "phone": "(678) 490-8960",
+   "website": "https://atlantaaccountingcpa.com",
+   "street": "2970 Clairmont Rd",
+   "city": "Atlanta",
+   "zip": "30329",
+   "blurb": "A CPA-led Atlanta firm providing tax preparation, bookkeeping and IRS representation for individuals and small businesses.",
+   "source": "research",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "research/atlantis-plumbing-atlanta",
+   "name": "Atlantis Plumbing",
+   "gbp": "plumber",
+   "phone": "(770) 505-8570",
+   "website": "https://www.atlantisplumbing.com",
+   "street": "691 John Wesley Dobbs Ave NE, Unit W",
+   "city": "Atlanta",
+   "zip": "30312",
+   "blurb": "Atlantis Plumbing is a family-owned plumbing company that has served the greater Atlanta area for more than 60 years.",
+   "source": "research",
+   "checked": "2026-12-01"
+  }
+ ]
+}

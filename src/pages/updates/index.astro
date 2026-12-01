@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getListings, getPosts, postUrl, listingUrl } from '../../lib/listings';
+const listings = await getListings();
+const posts = (await getPosts()).filter((p) => listings.some((l) => l.id === p.data.listing)).slice(0, 100);
+const find = (id: string) => listings.find((l) => l.id === id)!;
+---
+<Base title="Latest Local Business Updates" description="The newest posts, offers and news from local businesses listed in our nationwide directory." crumbs={[{ name: 'Updates', url: '/updates/' }]}>
+  <section class="section">
+    <div class="wrap" style="max-width:860px">
+      <h1>Latest business updates</h1>
+      <p class="muted">Fresh posts from listed businesses. Subscribe via <a href="/feeds/all.xml">RSS</a>.</p>
+      {posts.length === 0 && <p>No updates yet.</p>}
+      {posts.map((p) => {
+        const l = find(p.data.listing);
+        return (
+          <article class="post">
+            <time>{p.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}</time> · <a href={listingUrl(l.id)}>{l.data.name}</a> · <span class="muted">{l.cityObj.name}, {l.cityObj.state.abbr}</span>
+            <h3><a href={postUrl(p)}>{p.data.title}</a></h3>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</Base>
