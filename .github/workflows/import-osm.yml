@@ -1,0 +1,56 @@
+name: Import businesses (OpenStreetMap)
+
+on:
+  workflow_dispatch:
+    inputs:
+      per:
+        description: 'Businesses per category per city'
+        default: '3'
+      state:
+        description: 'Only these states, e.g. FL or "FL GA TX". Leave blank for all 50'
+        default: ''
+        required: false
+      force:
+        description: 'Re-import cities that were already imported'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: osm-import
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Import
+        env:
+          PER: ${{ inputs.per }}
+          ONLY: ${{ inputs.state }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          git config user.name "directory-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$ONLY" ]; then STATES="$ONLY"; else
+            STATES=$(node -e "console.log(require('./src/data/locations.json').states.map(s=>s.abbr).join(' '))"); fi
+          for ST in $STATES; do
+            echo "::group::$ST"
+            node scripts/import-osm.mjs --state "$ST" --per "$PER" $FORCE || true
+            echo "::endgroup::"
+            git add src/data/places
+            if ! git diff --cached --quiet; then
+              git commit -m "Import businesses: $ST [skip ci]"
+              git pull --rebase -q && git push -q
+            fi
+          done
+          node scripts/stats.mjs
+      - name: Rebuild site
+        run: |
+          git commit --allow-empty -m "Business import finished"
+          git pull --rebase -q && git push -q
