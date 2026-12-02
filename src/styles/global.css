@@ -186,3 +186,18 @@ summary{font-weight:700;cursor:pointer}
 .footer-bottom a{display:inline;margin:0}
 .link-cloud{display:flex;flex-wrap:wrap;gap:8px 18px}
 .link-cloud a{font-size:.95rem}
+
+/* Directory browse rows */
+.dir-city{margin:0 0 34px}
+.dir-city h2{font-size:1.6rem;margin:0 0 4px}
+.dir-city h4{margin:18px 0 6px;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row-biz{display:grid;grid-template-columns:1fr 160px 96px;gap:14px;align-items:center;padding:12px 16px;background:#fff;border:1px solid var(--border);border-top:0}
+.dir-group .row-biz:first-of-type{border-top:1px solid var(--border);border-radius:10px 10px 0 0}
+.dir-group .row-biz:last-child{border-radius:0 0 10px 10px}
+.row-biz .rb-name small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.row-biz .rb-name a{text-decoration:none;color:var(--ink)}
+.row-biz .rb-phone a{text-decoration:none;color:var(--ink);font-size:.92rem}
+.row-biz .rb-cta{text-align:right}
+.dir-filter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.dir-filter input,.dir-filter select{padding:12px 14px;border:2px solid var(--ink);border-radius:10px;font:inherit;min-width:220px;background:#fff}
+@media(max-width:680px){.row-biz{grid-template-columns:1fr auto}.row-biz .rb-phone{grid-column:1/-1;order:3}}

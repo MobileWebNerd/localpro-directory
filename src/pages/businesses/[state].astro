@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import BizRow from '../../components/BizRow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getStates, cityUrl, categoryUrl, type State } from '../../lib/locations';
+import { getListings } from '../../lib/listings';
+import { getPlaces } from '../../lib/places';
+import { CATEGORIES } from '../../site.config';
+
+export function getStaticPaths() {
+  return getStates().map((state) => ({ params: { state: state.slug }, props: { state } }));
+}
+const { state } = Astro.props as { state: State };
+const listings = (await getListings()).filter((l) => l.cityObj.state === state);
+const places = getPlaces().filter((p) => p.cityObj.state === state);
+const total = listings.length + places.length;
+const cities = state.cities.map((c) => {
+  const groups = [...CATEGORIES.map((k) => ({ k, name: k.name })), { k: undefined, name: 'Other' }].map((g) => ({
+    ...g,
+    listings: listings.filter((l) => l.cityObj === c && (g.k ? l.group === g.k.slug : !l.group)),
+    places: places.filter((p) => p.cityObj === c && (g.k ? p.group === g.k.slug : !p.group)),
+  })).filter((g) => g.listings.length + g.places.length);
+  return { c, groups, n: groups.reduce((a, g) => a + g.listings.length + g.places.length, 0) };
+});
+---
+<Base title={`${state.name} Business Directory: All Local Businesses`} description={`Browse ${total ? total.toLocaleString() + ' ' : ''}local businesses in ${state.name}, by city and category.`} crumbs={[{ name: 'Directory', url: '/businesses/' }, { name: state.name, url: `/businesses/${state.slug}/` }]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Directory · {state.name}</span>
+      <h1>{state.name} businesses</h1>
+      <p class="lead">{total ? `${total.toLocaleString()} businesses listed across ${state.name}.` : `Businesses are being added to ${state.name} now.`} Claim yours free, or get featured at the top of your city.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {total > 0 && (
+        <div class="dir-filter">
+          <input type="search" id="dir-q" placeholder="Filter by name, city or category" aria-label="Filter businesses" />
+          <select id="dir-city" aria-label="City"><option value="">All cities</option>{state.cities.map((c) => <option value={c.slug}>{c.name}</option>)}</select>
+        </div>
+      )}
+      {cities.map(({ c, groups, n }) => (
+        <div class="dir-city" data-city={c.slug}>
+          <h2><a href={cityUrl(c)} style="text-decoration:none;color:inherit">{c.name}</a></h2>
+          <p class="muted">{n ? `${n} businesses` : 'No businesses yet.'} <a href={cityUrl(c)}>Open the {c.name} hub →</a></p>
+          {groups.map((g) => (
+            <div class="dir-group">
+              <h4>{g.k ? <a href={categoryUrl(c, g.k.slug)} style="color:inherit;text-decoration:none">{g.k.icon} {g.name}</a> : g.name}</h4>
+              {g.listings.map((l) => <BizRow listing={l} />)}
+              {g.places.map((p) => <BizRow place={p} />)}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section" style="padding-top:0"><div class="wrap"><CtaBand place={state.name} /></div></section>
+  <script is:inline>
+    (function () {
+      var q = document.getElementById('dir-q'), city = document.getElementById('dir-city');
+      if (!q) return;
+      function run() {
+        var t = q.value.trim().toLowerCase(), cs = city.value;
+        document.querySelectorAll('.dir-city').forEach(function (box) {
+          var show = !cs || box.dataset.city === cs, any = false;
+          box.querySelectorAll('.dir-group').forEach(function (g) {
+            var gAny = false;
+            g.querySelectorAll('.row-biz').forEach(function (r) {
+              var ok = show && (!t || (box.querySelector('h2').textContent + ' ' + g.querySelector('h4').textContent + ' ' + r.textContent).toLowerCase().indexOf(t) > -1);
+              r.style.display = ok ? '' : 'none'; if (ok) gAny = true;
+            });
+            g.style.display = gAny ? '' : 'none'; if (gAny) any = true;
+          });
+          box.style.display = show && (any || !t) ? '' : 'none';
+        });
+      }
+      q.addEventListener('input', run); city.addEventListener('change', run);
+    })();
+  </script>
+</Base>

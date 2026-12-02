@@ -1,0 +1,22 @@
+---
+import type { Listing } from '../lib/listings';
+import { listingUrl } from '../lib/listings';
+import type { PlaceView } from '../lib/places';
+interface Props { listing?: Listing; place?: PlaceView }
+const { listing: l, place: p } = Astro.props;
+const name = l ? l.data.name : p!.name;
+const cat = l ? l.gbpLabel : p!.gbpLabel;
+const phone = l ? l.data.phone : p!.phone;
+const street = l ? l.data.address?.street : p!.street;
+const claim = p && `/get-listed/?${new URLSearchParams({ claim: p.id, business: p.name, city: p.cityObj.name, state: p.cityObj.state.abbr, gbp: p.gbpLabel, phone: p.phone ?? '', website: p.website ?? '' })}#apply`;
+---
+<div class="row-biz">
+  <div class="rb-name">
+    {l ? <a href={listingUrl(l.id)}><b>{name}</b></a> : <b>{name}</b>}
+    {l && l.data.tier !== 'standard' && <span class={`badge ${l.data.tier}`}>{l.data.tier === 'exclusive' ? 'Exclusive' : 'Featured'}</span>}
+    {p && <span class="badge unclaimed">Unclaimed</span>}
+    <small>{cat}{street ? ` · ${street}` : ''}</small>
+  </div>
+  <div class="rb-phone">{phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>}</div>
+  <div class="rb-cta">{l ? <a class="btn btn-sm" href={listingUrl(l.id)}>View</a> : <a class="btn btn-sm btn-accent" href={claim}>Claim</a>}</div>
+</div>

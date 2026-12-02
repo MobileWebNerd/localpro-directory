@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getStates } from '../../lib/locations';
+import { getListings } from '../../lib/listings';
+import { getPlaces } from '../../lib/places';
+import { CATEGORIES } from '../../site.config';
+
+const states = getStates();
+const listings = await getListings();
+const places = getPlaces();
+const total = listings.length + places.length;
+const inState = (abbr: string) => listings.filter((l) => l.cityObj.state.abbr === abbr).length + places.filter((p) => p.cityObj.state.abbr === abbr).length;
+const paid = listings.filter((l) => l.data.tier !== 'standard');
+// a spread of real businesses: one per category, rotating through cities
+const sample = CATEGORIES.map((k, i) => places.filter((p) => p.group === k.slug)[i % 3]).filter(Boolean).slice(0, 8);
+---
+<Base title="Business Directory: Browse Every Local Business" description={`Browse ${total.toLocaleString()} local businesses in 500 cities across all 50 states.`} crumbs={[{ name: 'Directory', url: '/businesses/' }]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">The directory</span>
+      <h1>Every business, every city</h1>
+      <p class="lead">{total.toLocaleString()} local businesses across all 50 states. Pick a state to see every business in it, grouped by city and category.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Browse by state</h2></div>
+      <div class="grid grid-states">
+        {states.map((s) => <a class="tile" href={`/businesses/${s.slug}/`}><b>{s.name}</b><small>{inState(s.abbr) ? `${inState(s.abbr).toLocaleString()} businesses` : `${s.cities.length} cities`}</small></a>)}
+      </div>
+    </div>
+  </section>
+
+  {paid.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><h2>Featured businesses</h2></div>
+        <div class="biz-list">{paid.map((l) => <ListingCard listing={l} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {sample.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>From the directory</h2></div>
+        <div class="biz-list">{sample.map((p) => <PlaceCard place={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" style="padding-top:0"><div class="wrap"><CtaBand /></div></section>
+</Base>

@@ -21,7 +21,8 @@ import { ROOT, loadLocations, parseArgs, slugify, cityName, findState, findCity 
 const { flags } = parseArgs(process.argv.slice(2));
 const PER = Number(flags.per ?? 3);
 const DELAY = Number(flags.delay ?? 4000);
-const ENDPOINT = String(flags.endpoint ?? process.env.OVERPASS_URL ?? 'https://overpass-api.de/api/interpreter');
+const ENDPOINTS = flags.endpoint || process.env.OVERPASS_URL ? [String(flags.endpoint ?? process.env.OVERPASS_URL)]
+  : ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const PLACES_DIR = join(ROOT, 'src/data/places');
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -66,8 +67,9 @@ function query(state, name, mode) {
   return `[out:json][timeout:120];\narea["ISO3166-2"="${iso}"]["admin_level"="4"]->.st;\n${scope}\n${blocks}`;
 }
 
-async function run(q, tries = 4) {
+async function run(q, tries = 6) {
   for (let i = 1; i <= tries; i++) {
+    const ENDPOINT = ENDPOINTS[(i - 1) % ENDPOINTS.length];
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams({ data: q }),
         headers: { 'User-Agent': 'LocalPro-Directory-Importer/1.0' } });
@@ -77,7 +79,7 @@ async function run(q, tries = 4) {
     } catch (e) {
       if (i === tries) throw e;
       const wait = DELAY * i * 3;
-      console.log(`   retry ${i} in ${wait / 1000}s (${e.message})`);
+      console.log(`   retry ${i} in ${wait / 1000}s (${e.message} from ${new URL(ENDPOINT).host})`);
       await new Promise((res) => setTimeout(res, wait));
     }
   }

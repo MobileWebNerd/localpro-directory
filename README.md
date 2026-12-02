@@ -100,6 +100,7 @@ Commit messages containing `[skip ci]` will not trigger a Cloudflare rebuild (th
 /florida/port-st-lucie/             City hub (all listings, categories, FAQ, nearby cities)
 /florida/port-st-lucie/plumbers/    City + category page (20 per city)
 /categories/  /categories/plumbers/ Category across all 500 cities
+/businesses/  /businesses/texas/  Full directory: every business by state, city and category
 /listing/<id>/                      Business profile (schema, socials, updates)
 /listing/<id>/updates/<post>/       Individual update
 /updates/                           Sitewide latest updates
@@ -164,7 +165,11 @@ The goal: **at least one real business in every category in every city**, shown 
 
 Places live in `src/data/places/<STATE>.json` (not in listings). They show on the city hub and city + category pages with name, category, address, phone and website, but no profile page. When the owner claims, they get the full profile page, social links (sameAs), updates and paid badges.
 
-**What ships:** 60 hand-checked businesses in 20 showcase cities. **To fill all 500 cities, run the OpenStreetMap import once:**
+**What ships:** 60 hand-checked businesses in 20 showcase cities. **To fill all 500 cities, run the OpenStreetMap import once.**
+
+**No terminal (recommended):** on GitHub open your repo > **Actions** > **Import businesses (OpenStreetMap)** > **Run workflow**. It runs on GitHub's servers (about 1 to 3 hours), saves after each state, and Cloudflare rebuilds the site when it finishes. Run it again any time to fill gaps; finished cities are skipped.
+
+**Or from a terminal:**
 
 ```bash
 npm run import-osm                                   # all 500 cities, 3 per category (about 1 to 2 hours)

@@ -7,6 +7,7 @@ import { SITE, CATEGORIES } from '../site.config';
 import { getStates, getAllCities, stateUrl, cityUrl } from '../lib/locations';
 import { getListings, getPosts, postUrl } from '../lib/listings';
 import { getPlaces } from '../lib/places';
+import PlaceCard from '../components/PlaceCard.astro';
 
 const states = getStates();
 const cities = getAllCities();
@@ -17,6 +18,8 @@ const nameOf = (id: string) => listings.find((l) => l.id === id)?.data.name ?? i
 const pageCount = states.length + cities.length + cities.length * CATEGORIES.length;
 const bizCount = listings.length + getPlaces().length;
 const topCities = states.map((s) => s.cities[0]);
+const allPlaces = getPlaces();
+const sample = CATEGORIES.map((k, i) => allPlaces.filter((p) => p.group === k.slug)[i % 4]).filter(Boolean).slice(0, 6);
 
 const schema = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url,
@@ -32,6 +35,7 @@ const schema = [
       <h1>Find the right local pro,<br />in any city.</h1>
       <p class="lead">{SITE.tagline}. Every profile links to the business's real social accounts and shares fresh updates, so you know who is active before you call.</p>
       <CitySearch />
+      <p style="margin-top:14px"><a class="btn btn-brand" href="/businesses/">Browse the Directory</a></p>
       <div class="stats">
         <div class="stat"><b>{cities.length}</b><span>City hubs</span></div>
         <div class="stat"><b>{CATEGORIES.length}</b><span>Categories per city</span></div>
@@ -60,6 +64,15 @@ const schema = [
       <div class="wrap">
         <div class="section-head"><h2>Featured businesses</h2></div>
         <div class="biz-list">{featured.map((l) => <ListingCard listing={l} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {sample.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Businesses in the directory</h2><a href="/businesses/">Browse all →</a></div>
+        <div class="biz-list">{sample.map((p) => <PlaceCard place={p} />)}</div>
       </div>
     </section>
   )}
