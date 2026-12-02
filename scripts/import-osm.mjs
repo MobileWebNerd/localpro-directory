@@ -55,19 +55,46 @@ const variants = (n) => {
   return [...v];
 };
 
-function query(state, name, mode) {
-  const iso = `US-${state.abbr}`;
-  const names = variants(name).map(esc);
-  const scope = mode === 'area'
-    ? `(${names.map((n) => `area["name"="${n}"]["boundary"="administrative"](area.st);area["name"="${n}"]["place"](area.st);`).join('')})->.c;`
-    : `(${names.map((n) => `node["place"~"^(city|town|village)$"]["name"="${n}"](area.st);`).join('')})->.p;`;
-  const where = mode === 'area' ? '(area.c)' : '(around.p:12000)';
-  const blocks = GROUPS.map((g, i) =>
-    `(${g.osm.map((t) => `nwr${sel(t)}["name"]${where};`).join('')})->.g${i};.g${i} out center tags ${PER * 8};`).join('\n');
-  return `[out:json][timeout:120];\narea["ISO3166-2"="${iso}"]["admin_level"="4"]->.st;\n${scope}\n${blocks}`;
+// Step 1: find the city's bounding box with Nominatim (cached in src/data/city-bbox.json, so it is looked up once).
+const BBOX_FILE = join(ROOT, 'src/data/city-bbox.json');
+const bboxes = existsSync(BBOX_FILE) ? JSON.parse(readFileSync(BBOX_FILE, 'utf8')) : {};
+async function cityBox(state, name) {
+  const key = `${state.abbr}:${name}`;
+  if (bboxes[key]) return bboxes[key];
+  for (const n of variants(name)) {
+    const u = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({ city: n, state: state.name, country: 'USA', format: 'json', limit: '1' })}`;
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(u, { headers: { 'User-Agent': 'LocalPro-Directory-Importer/1.1 (directory site; contact via GitHub)' } });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        const [hit] = await r.json();
+        await new Promise((res) => setTimeout(res, 1100)); // Nominatim policy: max 1 request per second
+        if (!hit) break;
+        let [s, n2, w, e] = hit.boundingbox.map(Number);
+        // keep huge metro boxes reasonable (about 25 km either way from the center)
+        const lat = Number(hit.lat), lon = Number(hit.lon), dLat = 0.23, dLon = 0.3;
+        s = Math.max(s, lat - dLat); n2 = Math.min(n2, lat + dLat); w = Math.max(w, lon - dLon); e = Math.min(e, lon + dLon);
+        // tiny boxes (point results): widen to about 8 km
+        if (n2 - s < 0.05) { s = lat - 0.07; n2 = lat + 0.07; w = lon - 0.09; e = lon + 0.09; }
+        bboxes[key] = [s, w, n2, e].map((x) => +x.toFixed(4));
+        writeFileSync(BBOX_FILE, JSON.stringify(bboxes, null, 1) + '\n');
+        return bboxes[key];
+      } catch (err) {
+        await new Promise((res) => setTimeout(res, 3000 * (i + 1)));
+      }
+    }
+  }
+  return null;
 }
 
-async function run(q, tries = 6) {
+// Step 2: one light Overpass query per city, limited to that box (no slow area lookups).
+function query(box) {
+  const blocks = GROUPS.map((g, i) =>
+    `(${g.osm.map((t) => `nwr${sel(t)}["name"];`).join('')})->.g${i};.g${i} out center tags ${PER * 6};`).join('\n');
+  return `[out:json][timeout:60][bbox:${box.join(',')}];\n${blocks}`;
+}
+
+async function run(q, tries = 5) {
   for (let i = 1; i <= tries; i++) {
     const ENDPOINT = ENDPOINTS[(i - 1) % ENDPOINTS.length];
     try {
@@ -78,7 +105,7 @@ async function run(q, tries = 6) {
       return (await r.json()).elements ?? [];
     } catch (e) {
       if (i === tries) throw e;
-      const wait = DELAY * i * 3;
+      const wait = Math.min(DELAY * i * 2, 30000);
       console.log(`   retry ${i} in ${wait / 1000}s (${e.message} from ${new URL(ENDPOINT).host})`);
       await new Promise((res) => setTimeout(res, wait));
     }
@@ -143,8 +170,9 @@ for (const state of targets) {
     if (!flags.force && existing.some((p) => p.source === 'osm')) { skipped++; continue; }
     process.stdout.write(`${state.abbr} · ${name} ... `);
     try {
-      let els = await run(query(state, name, 'area'));
-      if (!els.length) { await new Promise((r) => setTimeout(r, DELAY)); els = await run(query(state, name, 'around')); }
+      const box = await cityBox(state, name);
+      if (!box) throw new Error('city not found on the map');
+      const els = await run(query(box));
       const fresh = toPlaces(els, c);
       const keep = existing.filter((p) => p.source !== 'osm');
       const names = new Set(keep.map((p) => p.name.toLowerCase()));
@@ -155,6 +183,7 @@ for (const state of targets) {
       total += fresh.length; done++;
     } catch (e) {
       console.log(`FAILED (${e.message})`); failed.push(`${state.abbr} ${name}`);
+      if (done === 0 && failed.length >= 3) { console.log('\nThe first 3 cities all failed, so the map servers are unreachable or overloaded right now. Stopping. Try again later.'); process.exit(1); }
     }
     await new Promise((r) => setTimeout(r, DELAY));
   }
