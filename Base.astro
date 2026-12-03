@@ -69,19 +69,51 @@ const year = new Date().getFullYear();
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="/" class="logo"><span class="logo-mark">{SITE.logoText.slice(0, 1)}</span>{SITE.logoText}</a>
-      <nav class="main-nav" id="main-nav" aria-label="Main">
+      <nav class="main-nav" aria-label="Main">
         <a href="/businesses/">Directory</a>
         <a href="/states/">Browse Cities</a>
         <a href="/categories/">Categories</a>
         <a href="/search/">Search</a>
         <a href="/updates/">Updates</a>
-        <a href="/get-listed/#claim" class="nav-mobile-only">Claim a Listing</a>
-        <a href="/get-listed/#plans" class="nav-mobile-only">Pricing</a>
         <a href="/get-listed/" class="btn btn-sm">List Your Business</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+      <div class="m-actions">
+        <a href="/get-listed/" class="btn btn-sm btn-accent m-cta">List Business</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
+  <div class="m-overlay" data-close></div>
+  <aside class="m-menu" id="m-menu" aria-label="Menu">
+    <div class="m-head">
+      <a href="/" class="logo"><span class="logo-mark">{SITE.logoText.slice(0, 1)}</span>{SITE.logoText}</a>
+      <button class="m-close" type="button" aria-label="Close menu" data-close>&times;</button>
+    </div>
+    <form class="m-search" action="/search/" method="get" role="search">
+      <input type="search" name="q" placeholder="Search a city, e.g. Tampa" aria-label="Search cities" />
+      <button type="submit" aria-label="Search">→</button>
+    </form>
+    <p class="m-label">Find a business</p>
+    <nav class="m-links">
+      <a href="/businesses/"><span class="m-ico">📒</span><span><b>Business Directory</b><small>Every business by state</small></span></a>
+      <a href="/states/"><span class="m-ico">📍</span><span><b>Browse Cities</b><small>500 city hubs, all 50 states</small></span></a>
+      <a href="/categories/"><span class="m-ico">🗂️</span><span><b>Categories</b><small>{CATEGORIES.length} categories in every city</small></span></a>
+      <a href="/updates/"><span class="m-ico">📰</span><span><b>Latest Updates</b><small>News and offers from local pros</small></span></a>
+    </nav>
+    <p class="m-label">Popular</p>
+    <div class="m-chips">{CATEGORIES.slice(0, 8).map((k) => <a href={`/categories/${k.slug}/`}>{k.icon} {k.name}</a>)}</div>
+    <p class="m-label">For business owners</p>
+    <nav class="m-links">
+      <a href="/get-listed/#claim"><span class="m-ico">✅</span><span><b>Claim Your Listing</b><small>Already listed? Make it yours</small></span></a>
+      <a href="/get-listed/#plans"><span class="m-ico">⭐</span><span><b>Pricing &amp; Plans</b><small>Get featured in your city</small></span></a>
+      <a href="/contact/"><span class="m-ico">✉️</span><span><b>Contact</b><small>{SITE.email}</small></span></a>
+    </nav>
+    <div class="m-promo">
+      <b>Own a local business?</b>
+      <p>Get listed in your city, link your socials and auto-post updates.</p>
+      <a href="/get-listed/" class="btn btn-accent">List Your Business</a>
+    </div>
+  </aside>
 
   {crumbs.length > 0 && (
     <nav class="crumbs wrap" aria-label="Breadcrumb">
@@ -149,11 +181,12 @@ const year = new Date().getFullYear();
   </script>
   <script is:inline>
     (function () {
-      var b = document.querySelector('.nav-toggle'), n = document.getElementById('main-nav');
-      if (!b || !n) return;
-      function set(open) { document.body.classList.toggle('nav-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
-      b.addEventListener('click', function () { set(!document.body.classList.contains('nav-open')); });
-      n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      var b = document.querySelector('.nav-toggle'), m = document.getElementById('m-menu');
+      if (!b || !m) return;
+      function set(open) { document.body.classList.toggle('nav-open', open); b.setAttribute('aria-expanded', open); if (open) setTimeout(function () { m.querySelector('.m-close').focus(); }, 50); }
+      b.addEventListener('click', function () { set(true); });
+      document.querySelectorAll('[data-close]').forEach(function (el) { el.addEventListener('click', function () { set(false); b.focus(); }); });
+      m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     })();
   </script>
