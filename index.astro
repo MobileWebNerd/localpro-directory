@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import CitySearch from '../components/CitySearch.astro';
+import ListingCard from '../components/ListingCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, CATEGORIES } from '../site.config';
+import { getStates, getAllCities, stateUrl, cityUrl } from '../lib/locations';
+import { getListings, getPosts, postUrl } from '../lib/listings';
+import { getPlaces } from '../lib/places';
+import PlaceCard from '../components/PlaceCard.astro';
+
+const states = getStates();
+const cities = getAllCities();
+const listings = await getListings();
+const featured = listings.filter((l) => l.data.tier !== 'standard').slice(0, 6);
+const posts = (await getPosts()).slice(0, 3);
+const nameOf = (id: string) => listings.find((l) => l.id === id)?.data.name ?? id;
+const pageCount = states.length + cities.length + cities.length * CATEGORIES.length;
+const bizCount = listings.length + getPlaces().length;
+const topCities = states.map((s) => s.cities[0]);
+const allPlaces = getPlaces();
+const sample = CATEGORIES.map((k, i) => allPlaces.filter((p) => p.group === k.slug)[i % 4]).filter(Boolean).slice(0, 6);
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url,
+    potentialAction: { '@type': 'SearchAction', target: `${SITE.url}/search/?q={query}`, 'query-input': 'required name=query' } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url, email: SITE.email,
+    sameAs: Object.values(SITE.social).filter(Boolean) },
+];
+---
+<Base title={`${SITE.name}: Local Business Directory for All 50 States`} description={`Find trusted local businesses in ${cities.length} cities across all 50 states. ${CATEGORIES.length} categories including ${CATEGORIES.slice(0, 5).map((k) => k.name.toLowerCase()).join(', ')} and more.`} schema={schema}>
+  <section class="hero hero-home">
+    <div class="wrap">
+      <span class="eyebrow">Local businesses in all 50 states</span>
+      <h1>Find the right local pro, <br />in any city.</h1>
+      <p class="lead">{SITE.tagline}. Every profile links to the business's real social accounts and shares fresh updates, so you know who is active before you call.</p>
+      <CitySearch />
+      <p style="margin-top:14px"><a class="btn btn-brand" href="/businesses/">Browse the Directory</a></p>
+      <div class="stats">
+        <div class="stat"><b>{cities.length}</b><span>City hubs</span></div>
+        <div class="stat"><b>{CATEGORIES.length}</b><span>Categories per city</span></div>
+        <div class="stat"><b>{pageCount.toLocaleString()}</b><span>Directory pages</span></div>
+        <div class="stat"><b>{bizCount.toLocaleString()}</b><span>Businesses listed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Browse by category</h2><a href="/categories/">All categories →</a></div>
+      <div class="grid grid-cats">
+        {CATEGORIES.map((k) => (
+          <a class="tile cat-tile" href={`/categories/${k.slug}/`}>
+            <span class="icon">{k.icon}</span>
+            <span><b>{k.name}</b><small>{k.examples.slice(0, 2).join(', ')}</small></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {featured.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><h2>Featured businesses</h2></div>
+        <div class="biz-list">{featured.map((l) => <ListingCard listing={l} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {sample.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Businesses in the directory</h2><a href="/businesses/">Browse all →</a></div>
+        <div class="biz-list">{sample.map((p) => <PlaceCard place={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>How it works</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Find your city</h3><p class="muted">Pick from 500 city hubs across all 50 states, then choose a category.</p></div>
+        <div class="step"><h3>Compare local pros</h3><p class="muted">See contact details, linked social profiles and recent updates in one place.</p></div>
+        <div class="step"><h3>Own a business?</h3><p class="muted">Claim your free profile, or get featured at the top of your city and category pages.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head"><h2>Browse by state</h2><a href="/states/">All cities →</a></div>
+      <div class="grid grid-states">
+        {states.map((s) => <a class="tile" href={stateUrl(s)}><b>{s.name}</b><small>{s.cities.length} cities</small></a>)}
+      </div>
+      <h3 style="margin-top:44px">Popular city hubs</h3>
+      <div class="link-cloud">{topCities.map((c) => <a href={cityUrl(c)}>{c.name}, {c.state.abbr}</a>)}</div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Latest business updates</h2><a href="/updates/">All updates →</a></div>
+        <div class="grid grid-3">
+          {posts.map((p) => (
+            <a class="tile" href={postUrl(p)}>
+              <small>{p.data.date.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })} · {nameOf(p.data.listing)}</small>
+              <b>{p.data.title}</b>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section"><div class="wrap"><CtaBand /></div></section>
+</Base>
